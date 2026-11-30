@@ -1,9 +1,38 @@
 const timelineEvents = [
   {
+    id: 51,
+    date: "19/11/2026 - 20/11/2026",
+    title: "Data Analysis",
+    content:
+      "Got physical pixel calibration from USAF data and using to calculate fringe spacing in um.",
+  },
+  {
+    id: 50,
+    date: "18/11/2026",
+    title: "Interferometer Setup Calibration",
+    content:
+      "Borrowed USAF calibration optic. Performed experiment again with new working distances. Placed USAF at object plane and got decent images of the patterns. Might be error because I had to move the object to get accurate focus by hand because I don't have access to a stage.",
+  },
+  {
+    id: 49,
+    date: "09/11/2026 - 17/11/2026",
+    title: "PW Lab Chamber-Beamline setup and Pumping",
+    content:
+      "Closed down chamber, connected with turning chamber using beam lines and bellows, pumped down chambers individually and together. Closed down any leaks found. Lab equipment procurement. Understood pumps, scrolls and turbo. Finally got a combined vacuum pressure around 8 x 10-1 mbar, without using any turbo yet.",
+  },
+  {
+    id: 48,
+    date: "05/11/2026",
+    title: "More Data Collection",
+    content:
+      "Took data for all 4 masks and random beamlets. Still random magnification. Trying to code for accurate pattern recognition algorithm.",
+  },
+  {
     id: 47,
-    date: "",
-    title: "",
-    content: "",
+    date: "03/11/2026",
+    title: "Random magnification",
+    content:
+      "Couldn't get 200mm tube lens to focus beam exactly onto camera sensor. Moving camera up and down the axis so magnification factor is random.",
   },
   {
     id: 46,

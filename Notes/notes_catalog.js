@@ -1016,4 +1016,28 @@ const notesCatalog = [
     url: "Oct_Nov/oct_nov.html?id=39",
     keywords: [],
   },
+  {
+    title: "USAF Resolution Targets",
+    page: "October - November",
+    url: "Oct_Nov/oct_nov.html?id=40",
+    keywords: [],
+  },
+  {
+    title: "Spatiotemporal Wavefront Engineering",
+    page: "October - November",
+    url: "Oct_Nov/oct_nov.html?id=41",
+    keywords: [],
+  },
+  {
+    title: "Same-color and 2-color Interference",
+    page: "October - November",
+    url: "Oct_Nov/oct_nov.html?id=42",
+    keywords: [],
+  },
+  {
+    title: "Group Delay Dispersion - GDD",
+    page: "October - November",
+    url: "Oct_Nov/oct_nov.html?id=43",
+    keywords: [],
+  },
 ];

@@ -1773,6 +1773,164 @@ In this setup, single laser pulse is split - Massive pump strikes target and ini
 \hrule
 `,
   },
+  {
+    id: "40",
+    title: "USAF Resolution Targets",
+    content: String.raw`\subsection*{USAF Resolution Targets}
+USAF 1951 resolution targets are microscopic rulers made of alternating dark and bright bars. Each pattern has a precise physical size that can be compared against it's size in pixels.
+\newline\linebreak
+\textbf{Groups and Elements}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{usaf_target.jpeg}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Group(G)} - identifies overall size range of patterns. Higher group numbers = smaller bars.
+    \item \textbf{Element(E)} - identifies 1 of 6 progressively smaller patterns within the group.
+    \item Each element consists of 2 sets of 3 bars - vertical and horizontal. Both represent same spatial freq, allowing to check resolution in perpendicular directions.
+\end{itemize}
+\textbf{Line Pair(lp)?}
+\begin{itemize}
+    \item 1 dark bar + 1 bright bar = 1 lp.
+    \item eg: if 1 dark bar is 15.625$\mu$m wide and adjacent bright bar is also 15.625$\mu$m long, then 1lp = 31.25$\mu$m.
+    \item Distance from center of 1 dark bar to another is also 1lp - called the \textbf{Period}. 3 dark bars contain 2 complete center-to-center periods.
+    \item Real size of 1 lp $\to\ f=2^{G+(E-1)/6}$. Here f: spatial freq(lp/mm)
+    \item eg: G5, E1 has f = 32lp/mm $\to$ 32 complete center-to-center periods fit in 1mm; $\therefore$ actual physical period $\to\ P=1/f = \frac{1}{32\times10^{-3}}=31.25\mu m$
+\end{itemize}
+\textbf{Measurement}
+\begin{itemize}
+    \item Camera stores brightness at each pixel - dark bar gives low intensity and surrounding bright region gives high intensity.
+    \item Camera turns bars into intensity profile - 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{usaf_measurement.png}
+    \end{figure}
+    \item Instead of looking at single row of noisy pixels, smooth intensity profiles is produced by averaging many rows parallel to the bars.
+    \item eg: 3 dark bar centers are detected at 3 horizontal pixel coordinates : 120px, 301px, 482px; center-to-center periods are calculated as : 
+    $$d_{12} = 301-120=181px$$
+    $$d_{23}=482-301=181px$$
+    $$\text{avg period} = 181px$$
+    \item WKT real period = 31.25$\mu$m, calculated lp period = 181px.
+    \item \textbf{Calibration factor:}
+    $$C=\frac{\text{Real period}}{\text{Measured pixel period}}\ \to\ C=\frac{31.25}{181}=0.17265\mu m/px$$
+    \item Any distance in any images taken under exactly same calibrated conditions , at exact same object plane can be converted to real physical distance.
+    \item eg: fringe spacing for any interference fringe pattern is 200px; Actual physical fringe spacing is :
+    $$\Lambda = 200\times0.17625 = 41.44\mu m$$
+    \item \textbf{Optical Magnification:} 
+    \begin{itemize}
+        \item Magnification compares physical image size on camera sensor with original size of target.
+        \item To obtain actual mag. camera's eff. pixel pitch must be known.
+        $$M_{act} = \text{eff. pixel pitch}\ /\ \text{C}$$
+        \item eg: eff. pixel pitch = 3.45$\mu$m/px; C=0.17625$\mu$m\px; M$_{act}\approx$19.7X
+    \end{itemize}
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "41",
+    title: "Spatiotemporal Wavefront Engineering",
+    content: String.raw`\subsection*{Spatiotemporal Wavefront Engineering}
+Deliberate sculpting of UF laser pulse so that its spatial and temporal properties are no longer independent.
+\begin{itemize}
+    \item Conventionally, laser pulse is treated as independent.
+    $$E(x,y,z)=E(x,y)\ \cdot\ E(t)$$
+    \item This assumes every point in beam's c/s has same spectrum, pulse duration and arrival time.
+    \item Spatiotemporal engineering breaks this separability, coupling space and time - STC(spatiotemporal couplings).
+    \item Essentially couples space and freq, $\phi(x,y,\omega)$ to control how intensity evolves in 4D(x,y,z,t).
+    \item STC's were treated as optical defects that smear out a UF pulse and ruin intensity.
+    \item Wavefront engineering uses STC's as precision control knobs for extreme light-matter interactions.
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "42",
+    title: "Same-color and 2-color Interference",
+    content: String.raw`\subsection*{Same-color and 2-color Interference}
+\begin{itemize}
+    \item Overlapping 2 non-collinear beams creates a periodic spatial interference pattern(grating) defined by grating vector K-k$_1$-k$_2$.
+    \item Whether pattern remains frozen or moves across target depends on freq difference b/w the 2 beams.
+    $$E(r,t)=E_1e^{i(k_1r-\omega_1t)}+E_2e^{i(k_2r-\omega_2t)}$$
+    $$I\propto|E|^2\ \to\ I(r,t)=I_1+I_2+2\sqrt{I_1I_2}cos(K\cdot r-\Delta\omega t+\Delta\phi)$$
+\end{itemize}
+\textbf{Same-color : Static grating}
+\begin{itemize}
+    \item $\Delta\omega t$ term vanishes. Fringes are permanently locked in space.
+    \item When static pattern hits plasma target, F$_P$ sweeps e$^-$ out of stationary bright fringes and piles them into dark fringes.
+    \item Ambipolar diffusion pulls heavy ions into same dark regions forming static plasma grating - standing density modulation.
+\end{itemize}
+\textbf{2-color : Traveling grating}
+\begin{itemize}
+    \item $\Delta\omega t$ term remains active - to keep phase argument($K\cdot r-\Delta\omega t$) constant, position r of any given fringe must shift continuously with time.
+    \item Small $\Delta\omega$ - resonant plasma gratings:
+    \begin{itemize}
+        \item Moving optical pattern drags the ponderomotive potential across the plasma at v$_{phase}$.
+        \item if v$_{phase}$ is tuned to ion velocity, the moving fringes resonantly push ions.
+        \item Drives a high amp., self-sustaining plasma grating.
+    \end{itemize}
+    \item Large $\Delta\omega = 2\omega-\omega=\omega$ - harmonics:
+    \begin{itemize}
+        \item Freq difference becomes beat freq $\to\ \Delta\omega = \omega_b$. Oscillates at optical speeds.
+        \item Very fast for heavy ions or slow ponderomotive potential to track as traveling grating.
+        \item Instead $\omega+2\omega$ interference breaks symmetry of instantaneous E waveform - used in relativistic HHG to control e$^-$ re-collision trajectories and unclock even-order harmonics.
+    \end{itemize}
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "43",
+    title: "Group Delay Dispersion - GDD",
+    content: String.raw`\subsection*{Group Delay Dispersion - GDD}
+Quantitative measure of how severely an optical medium/component stretches an ultra short laser pulse in time. Because a broadband pulse has a wide spectrum of freq, GDD describes how much the arrival time(group delay) shifts as a function of freq.
+\newline\linebreak
+\textbf{Math - Spectral Phase Expansion}
+\begin{itemize}
+    \item In freq domain, passing a pulse through any linear optical medium multiplies its electric field by spectral phase factor - $e^{i\phi(\omega)}$
+    \item Expanding $\phi(\omega)$ as Taylor series around the laser's $\omega_0$ separates the physical effects:
+    $$\phi(\omega) = \phi_0 + \underbrace{\phi'(\omega_0)}_{\text{GD}}(\omega - \omega_0) + \frac{1}{2}\underbrace{\phi''(\omega_0)}_{\text{GDD}}(\omega - \omega_0)^2 + \frac{1}{6}\underbrace{\phi'''(\omega_0)}_{\text{TOD}}(\omega - \omega_0)^3 + \dots$$
+    \begin{itemize}
+        \item $\phi_0$(Zero order) - Shifts the CEP without moving the pulse envelope.
+        \item GD = $\frac{d\phi}{d\omega}$(First order, Group Delay) - Shifts the entire pulse envelope uniformly in time(fs); does not distort the pulse shape.
+        \item GDD = $\frac{d^2\phi}{d\omega^2} = \frac{d(GD)}{d\omega}$(Second order, Group Delay Dispersion) - Introduces a linear frequency sweep(linear chirp), symmetrically stretching the pulse in time(fs$^2$).
+        \item TOD = $\frac{d^3\phi}{d\omega^3}$(Third order Dispersion) - Causes asymmetric temporal distortion, creating unwanted pre-pulses or post-pulse ringing(fs$^3$).
+    \end{itemize}
+\end{itemize}
+\textbf{GVD bs GDD}
+\begin{itemize}
+    \item GVD - intrinsic material property defined per unit length.
+    $$GVD = \frac{\delta^2k}{\delta\omega^2},\ \ fs^2/mm$$
+    \item GDD - total accumulated dispersion of a specific optic of thickness L
+    $$GDD=GVD\cdot L$$
+\end{itemize}
+\textbf{Impact on a 30fs Pulse}
+\begin{itemize}
+    \item For a transform-limited Gaussian pulse wit an initial FWHM duration $\tau_0$, passing through a system with total GDD stretches the output duration as:
+    $$\tau_{out}=\tau_0\sqrt{1+\bigg(\frac{4\ ln2\cdot GDD}{\tau_0^2}\bigg)^2}$$
+    \item Because $\tau_0$ sits in the denominator, pulse broadening scales aggressively as pulse gets shorter.
+    \item eg: Passing a 30fs pulse through 10mm of fused Si(GDD~360fs$^2$) stretches it to around 45fs, immediately cutting peak intensity by 1/3.
+\end{itemize}
+\textbf{Positive-Negative GDD; Compensation}
+\begin{enumerate}
+    \item Positive GDD - Normal dispersion
+    \begin{itemize}
+        \item Standard transmissive optics(lens, BS, windows, air) have positive GDD in visible and near-IR.
+        \item Lower freq(red) travel faster creating a positive chirp.
+    \end{itemize}
+    \item Negative GDD - Anomalous dispersion
+    \begin{itemize}
+        \item Engineered optics(diffraction gratings, prism pairs, chirped pairs) force red light to travel a longer geometric path than blue.
+    \end{itemize}
+    \item Compensation - Pre-chirping in lab
+    \begin{itemize}
+        \item To ensure fs pulse arrives fully compressed at the target, negative GDD is added by intentionally detuning the laser's internal grating compressor.
+        \item Pulse leaves the laser slightly stretched(-ve chirped) and as it passes through optical medium, it accumulates +ve GDD and cancels the -ve GDD = net 0 GDD.
+    \end{itemize}
+\end{enumerate}
+\hrule
+`,
+  },
 ];
 
 let activeNoteId = notes[0]?.id || null;

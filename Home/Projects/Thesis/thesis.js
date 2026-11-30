@@ -23,6 +23,10 @@ const eventDictionary = {
       \item Objective not placed at exact focal/interference plane. Could not get another 200mm focusing lens to capture fringe pattern(object) onto camera sensor.
       \item Aquired data is of unkown magnification. Reverse algorithm not giving correct mask geometry.
       \item Green laser, focusing lens not available. Using red laser but rectangular c/s expansion isn't efficient. Couldn't get access to cylindrical lenses so trying to do spatial filtering to convert rectangular beam to circular c/s.
+      \item Back to green laser. Got more data with all random masks but magnification unkown because of no tube lens after 2nd objective.
+      \item Got USAF resolution target and placed it at exact object plane. Captured images using white light.
+      \item USAF patterns have slight error because of manual movement at object plane as I don't have access to a stage.
+      \item USAF image pattern analysis done. Group 5, Element 1. Measured ~40px width and got 1px ~ 0.3906um.
     \end{enumerate}`,
   },
   phase2: {
