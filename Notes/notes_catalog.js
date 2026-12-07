@@ -1040,4 +1040,10 @@ const notesCatalog = [
     url: "Oct_Nov/oct_nov.html?id=43",
     keywords: [],
   },
+  {
+    title: "Broadband Wavelength Characteristics",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=1",
+    keywords: [],
+  },
 ];
