@@ -1046,4 +1046,10 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=1",
     keywords: [],
   },
+  {
+    title: "Diffraction and Interference Physics",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=2",
+    keywords: [],
+  },
 ];

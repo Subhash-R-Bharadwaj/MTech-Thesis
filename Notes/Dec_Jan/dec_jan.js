@@ -113,6 +113,174 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
   },
   {
     id: "2",
+    title: "Diffraction and Interference Physics",
+    content: String.raw`\section*{Diffraction and Interference Physics}
+1. Single Aperture Diffraction
+2. Evolution from Fresnel to Fraunhofer Diffraction
+3. Effect of hole separation on fringe spacing
+4. Effect of hole diameter on diffraction envelope
+5. Wavelength Sweep
+6. Effect of focal length
+7. Rotation of interference fringes
+8. Effect of relative phase
+9. Unequal beam intensities and fringe visibility
+10. 2-beam to 6-beam interference
+11. Asymmetric masks and reconstruction ambiguity
+12. Lens clipping
+13. CW vs broadband UF pulses
+14. Relative temporal delay b/w beamlets
+15. Chirp and GDD
+16. Camera resolution, magnification and aliasing
+17. Camera noise, exposure and saturation
+
+\subsection*{1. Single Aperture Diffraction}
+\begin{itemize}
+    \item At focus - Airy disc pattern
+    $$r_{Airy}=1.22\frac{\lambda f}{D}$$
+    \item Line cut - locates 1st intensity maxima.
+    \item Even without multiple beamlets, diffraction creates intensity minima and maxima.
+\end{itemize}
+
+\subsection*{2. Evolution from Fresnel to Fraunhofer Diffraction}
+\begin{itemize}
+    \item Beamlets converge, overlap and diverge.
+    \item Free space propagation develops Fresnel diffraction; near the back focal plane, ideal lens produces a scaled Fourier transform of the incident field.
+    \item Interference does not suddenly switch on at the focal plane - it develops continuously wherever coherent fields overlap.
+\end{itemize}
+
+\subsection*{3. Effect of hole separation on fringe spacing}
+\begin{itemize}
+    \item Fringe spacing: $\Lambda = \frac{\lambda f}{d}$
+    \item Larger separation produces larger crossing angle: $tan\theta = \frac{f}{d/2}$
+    \item Larger angle produces narrow fringes.
+    \item FFT peaks move farther from origin.
+    \item Hole diffraction envelope doesn't change.
+\end{itemize}
+
+\subsection*{4. Effect of hole diameter on diffraction envelope}
+\begin{itemize}
+    \item The diffraction envelope becomes narrower as the hole diameter increases.
+    \item But, the fringe spacing remains approximately same in all cases.
+    \item Hole dia controls diffraction envelope; hole separation controls fringe period.
+    \item Larger holes produce fewer visible fringes within central diffraction region.
+\end{itemize}
+
+\subsection*{5. Wavelength Sweep}
+\begin{itemize}
+    \item CW beam, multiple wavelengths. Observe focus intensity, line cut and FFT.
+    \item Longer wavelengths produce wider fringes and larger diffraction envelope.
+    \item FFT peaks move closer to origin.
+    \item Ratio is independent of wavelength:
+    $$\frac{r_{Airy}}{\Lambda}=1.22\frac{d}{D}$$
+    \item Changing the wavelength scales the entire ideal focal plane pattern while approx number of fringes remains same.
+\end{itemize}
+
+\subsection*{6. Effect of focal length}
+\begin{itemize}
+    \item Shorter focal lengths produce larger crossing angles - $tan\theta = \frac{f}{d/2}$
+    \item Stronger focusing creates smaller diffraction spots and tighter fringes.
+    \item Increasing focal length and increasing wavelength have similar scaling effects on the ideal focal plane intensity pattern.
+    \item The longitudinal beam propagation geometry is different.
+\end{itemize}
+
+\subsection*{7. Rotation of interference fringes}
+\begin{itemize}
+    \item Interference pattern and FFT rotate with the aperture arrangement, but the fringe spacing remains same.
+    \item Fringes are perpendicular to aperture separation vector.
+    \item FFT encodes both separation magnitude and direction. 
+\end{itemize}
+
+\subsection*{8. Effect of relative phase}
+\begin{itemize}
+    \item Relative phase = 0, 2$\pi$ $\to$ central intensity = maximum.
+    \item Relative phase = $\pi$/2 $\to$ central intensity = intermediate.
+    \item Relative phase = $\pi$ $\to$ central intensity = minimum.
+    \item A constant relative phase changes the position of fringes but not their spatial frequency. 
+    \item Dominant FFT peak positions therefore remain approximately unchanged.
+\end{itemize}
+
+\subsection*{9. Unequal beam intensities and fringe visibility}
+\begin{itemize}
+    \item Fringe visibility: $V=\frac{I_{max}-I_{min}}{I_{max}+I_{min}}=\frac{2\sqrt{I_1I_2}}{I_1+I_2}$
+    \item Observing camera line cut, focal intensity and FFT peak strength - minima becomes progressively less dark and interference related FFT peaks weaken.
+    \item Measure adjacent maxima and minima near the center to minimize envelope effects.
+    \item Maximum fringe visibility requires equal intensities as well as coherence between the interfering beams.
+\end{itemize}
+
+\subsection*{10. 2-beam to 6-beam interference}
+\begin{itemize}
+    \item Multiple beamlets generate complex 2D interference patterns.
+    \item Number of aperture pairs: $N_{pairs}=\frac{N(N-1)}{2}$
+    \item Holes : Aperture pairs : Maximum $\pm$ FFT peaks $\to$ 2 : 1 : 2; 3 : 3 : 6; 4 : 6 : 12; 6 : 15 : 30; 8 : 28 : 56; ....
+    \item Complex interference lattices appear instead of simple straight fringes.
+    \item Symmetric masks produce overlapping spatial freq contributions because different aperture pairs can have identical separation vectors.
+    \item So, counting FFT peaks alone is insufficient to determine the number of apertures.
+\end{itemize}
+
+\subsection*{11. Asymmetric masks and reconstruction ambiguity}
+\begin{itemize}
+    \item If measurement is intensity-only; In asymmetrical masks, phase distributions vary randomly.
+    \item Both masks produce essentially identical ideal focal plane intensity and FFT magnitude distributions, although the electric field phase distributions differ.
+    \item The Fourier intensity measurement loses phase information. 
+    \item $\therefore$ a perfect intensity reconstruction does not necessarily prove that the retrieved mask geometry is unique.
+\end{itemize}
+
+\subsection*{12. Lens clipping}
+\begin{itemize}
+    \item If focusing lens cannot accommodate entire beamlet distribution, we get reduced transmission, distorted diffraction envelopes, additional diffraction structures and shifted/broadened FFT peaks.
+\end{itemize}
+
+\subsection*{13. CW vs broadband UF pulses}
+\begin{itemize}
+    \item CW spectrum gives spike exactly and only at wavelength.
+    \item UF spectrum broadens as pulse duration decreases.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{effect_of_pulse_duration.png}
+    \end{figure}
+    \item By changing wavelength we get different fringe spacings. Integrated intensity plot gives spectral averaging of fringes.
+    \item For transform limited Gaussian pulses: $\Delta\nu\Delta t\approx0.441\ \to\ $ shorter pulses require broader spectra.
+    \item FFT spatial freq contributions broaden.
+    \item Every spectral component generates its own interference period. Their combined camera intensity can exhibit reduced fringe visibility, especially farther from the central maximum.
+\end{itemize}
+
+\subsection*{14. Relative temporal delay b/w beamlets}
+\begin{itemize}
+    \item As the temporal delay increases, pulse overlap decreases, reducing time integrated interference visibility. 
+    \item Away from the optical axis, local geometrical delay can change the overlap.
+    \item $\therefore$ even when 2 UF beams overlap perfectly in space, they must also overlap in time to generate strong interference.
+\end{itemize} 
+
+\subsection*{15. Chirp and GDD}
+\begin{itemize}
+    \item Pulse stretching changes the time integrated interference pattern.
+    \item Temporal pulse duration increases with GDD; Spectral intensity distribution remains same.
+    \item Time integrated interference remains unchanged when the same GDD is applied to both beams.
+    \item Common quadratic spectral phase stretches a pulse without changing its spectral intensity.
+    \item 2 pulses can produce the same camera image but have completely different temporal intensity distributions and peak powers.
+    \item This distinction is extremely important for nonlinear interactions and HHG, which depend strongly on instantaneous intensity.
+\end{itemize}
+
+\subsection*{16. Camera resolution, magnification and aliasing}
+\begin{itemize}
+    \item Camera calibration and magnification are essential for accurate FFT analysis.
+    \item Camera image, line cut, 1D FFT, 2D FFT and Diagnostics $\to$ Nyquist frequency. The sampling limit is
+    $$f_{\mathrm{Nyquist}}=\frac{1}{2p_{\mathrm{effective}}}$$
+    \item At 0.5X magnification, the fringe freq exceeds the Nyquist limit; camera can report a false, lower spatial freq due to aliasing.
+    \item Mathematically correct reconstruction algorithm can return incorrect results if the original image is undersampled. 
+    \item Increasing magnification improves sampling, but reduces the object plane field of view for a fixed sensor ROI.
+\end{itemize}
+
+\subsection*{17. Camera noise, exposure and saturation}
+\begin{itemize}
+    \item Low exposure - poor SNR; high read noise - elevated FFT; saturation - flattened intensity maxima; severe saturation - artificial higher harmonics in FFT.
+    \item Not every peak in an experimental FFT corresponds to a physical aperture pair. Some arise from noise, clipping or detector saturation.
+    \item Solution for algorithm - Repeat runs with Hann window enabled and disabled to examine trade off b/w spectral leakage and freq resolution.
+\end{itemize}
+`,
+  },
+  {
+    id: "2",
     title: "",
     content: String.raw``,
   },
