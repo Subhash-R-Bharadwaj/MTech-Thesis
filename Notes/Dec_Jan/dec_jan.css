@@ -168,22 +168,17 @@
   max-width: 80%;
 }
 
+/* Real LaTeX Rendered Images */
 .paper-view .figure {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: center;
   align-items: center;
   margin: 1.5rem 0;
-  gap: 0.5rem;
+  gap: 0.75rem;
   width: 100%;
 }
 
-.paper-view .subfigure {
-  display: inline-block;
-  text-align: center;
-  flex: 1;
-}
-
-/* Real LaTeX Rendered Images */
 .paper-view .latex-img {
   max-width: 100%;
   height: auto;
@@ -193,18 +188,11 @@
   display: block;
 }
 
-.paper-view .subfigure .latex-img {
-  width: 100%;
-  max-width: 100%;
-}
-
-.paper-view .figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 1.5rem 0;
-  gap: 0.5rem;
-  width: 100%;
+/* Allow multiple images inside a single figure to shrink and sit side-by-side */
+.paper-view .figure > .latex-img {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
 }
 
 .paper-view .subfigure {
@@ -212,6 +200,11 @@
   text-align: center;
   flex: 1;
   padding: 0 0.5rem;
+}
+
+.paper-view .subfigure .latex-img {
+  width: 100%;
+  max-width: 100%;
 }
 
 /* Mobile adjustments for Notes Reader */
@@ -246,7 +239,7 @@
     white-space: nowrap;
   }
 
-  /* Make subfigures stack cleanly on narrow viewports */
+  /* Make subfigures and figures stack cleanly on narrow viewports */
   .paper-view .figure {
     flex-direction: column;
   }
@@ -256,6 +249,7 @@
     padding: 0.5rem 0;
   }
 }
+
 /* Table container & scrolling */
 .paper-view .table-container {
   width: 100%;

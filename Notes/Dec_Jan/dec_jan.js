@@ -115,23 +115,26 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     id: "2",
     title: "Diffraction and Interference Physics",
     content: String.raw`\section*{Diffraction and Interference Physics}
-1. Single Aperture Diffraction
-2. Evolution from Fresnel to Fraunhofer Diffraction
-3. Effect of hole separation on fringe spacing
-4. Effect of hole diameter on diffraction envelope
-5. Wavelength Sweep
-6. Effect of focal length
-7. Rotation of interference fringes
-8. Effect of relative phase
-9. Unequal beam intensities and fringe visibility
-10. 2-beam to 6-beam interference
-11. Asymmetric masks and reconstruction ambiguity
-12. Lens clipping
-13. CW vs broadband UF pulses
-14. Relative temporal delay b/w beamlets
-15. Chirp and GDD
-16. Camera resolution, magnification and aliasing
-17. Camera noise, exposure and saturation
+\begin{enumerate}
+    \item Single Aperture Diffraction
+    \item Evolution from Fresnel to Fraunhofer Diffraction
+    \item Effect of hole separation on fringe spacing
+    \item Effect of hole diameter on diffraction envelope
+    \item Wavelength Sweep
+    \item Effect of focal length
+    \item Rotation of interference fringes
+    \item Effect of relative phase
+    \item Unequal beam intensities and fringe visibility
+    \item 2-beam to 6-beam interference
+    \item Asymmetric masks and reconstruction ambiguity
+    \item Lens clipping
+    \item CW vs broadband UF pulses
+    \item Relative temporal delay b/w beamlets
+    \item Chirp and GDD
+    \item Camera resolution, magnification and aliasing
+    \item Camera noise, exposure and saturation
+\end{enumerate}
+\hrule
 
 \subsection*{1. Single Aperture Diffraction}
 \begin{itemize}
@@ -140,6 +143,11 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Line cut - locates 1st intensity maxima.
     \item Even without multiple beamlets, diffraction creates intensity minima and maxima.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{1.png}
+\end{figure}
+\hrule
 
 \subsection*{2. Evolution from Fresnel to Fraunhofer Diffraction}
 \begin{itemize}
@@ -147,15 +155,26 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Free space propagation develops Fresnel diffraction; near the back focal plane, ideal lens produces a scaled Fourier transform of the incident field.
     \item Interference does not suddenly switch on at the focal plane - it develops continuously wherever coherent fields overlap.
 \end{itemize}
+\hrule
 
 \subsection*{3. Effect of hole separation on fringe spacing}
 \begin{itemize}
     \item Fringe spacing: $\Lambda = \frac{\lambda f}{d}$
-    \item Larger separation produces larger crossing angle: $tan\theta = \frac{f}{d/2}$
+    \item Larger separation produces larger crossing angle: $tan\theta = \frac{d}{2f}$
     \item Larger angle produces narrow fringes.
     \item FFT peaks move farther from origin.
     \item Hole diffraction envelope doesn't change.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.32\linewidth]{3_8mm.png}
+    \hfill
+    \includegraphics[width=0.32\linewidth]{3_12mm.png}
+    \hfill
+    \includegraphics[width=0.32\linewidth]{3_17mm.png}
+\end{figure}
+    f=250mm, $\lambda$=532nm, D=7mm, d=8mm/12mm/17mm
+\hrule
 
 \subsection*{4. Effect of hole diameter on diffraction envelope}
 \begin{itemize}
@@ -164,6 +183,13 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Hole dia controls diffraction envelope; hole separation controls fringe period.
     \item Larger holes produce fewer visible fringes within central diffraction region.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{4_10mm.png}\hfill
+    \includegraphics[width=0.4\linewidth]{4_5mm.png}
+\end{figure}
+f=250mm, $\lambda$=532nm, d=12mm, D=10mm/5mm
+\hrule
 
 \subsection*{5. Wavelength Sweep}
 \begin{itemize}
@@ -174,14 +200,24 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     $$\frac{r_{Airy}}{\Lambda}=1.22\frac{d}{D}$$
     \item Changing the wavelength scales the entire ideal focal plane pattern while approx number of fringes remains same.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.24\linewidth]{5_480nm.png}\hfill
+    \includegraphics[width=0.24\linewidth]{5_532nm.png}\hfill
+    \includegraphics[width=0.24\linewidth]{5_635nm.png}\hfill
+    \includegraphics[width=0.24\linewidth]{5_1064nm.png}
+\end{figure}
+f=250mm, D=7mm, d=12mm, $\lambda$=480nm/532nm/632nm/1064nm
+\hrule
 
 \subsection*{6. Effect of focal length}
 \begin{itemize}
-    \item Shorter focal lengths produce larger crossing angles - $tan\theta = \frac{f}{d/2}$
+    \item Shorter focal lengths produce larger crossing angles - $tan\theta = \frac{d}{2f}$
     \item Stronger focusing creates smaller diffraction spots and tighter fringes.
     \item Increasing focal length and increasing wavelength have similar scaling effects on the ideal focal plane intensity pattern.
     \item The longitudinal beam propagation geometry is different.
 \end{itemize}
+\hrule
 
 \subsection*{7. Rotation of interference fringes}
 \begin{itemize}
@@ -189,6 +225,7 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Fringes are perpendicular to aperture separation vector.
     \item FFT encodes both separation magnitude and direction. 
 \end{itemize}
+\hrule
 
 \subsection*{8. Effect of relative phase}
 \begin{itemize}
@@ -198,6 +235,15 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item A constant relative phase changes the position of fringes but not their spatial frequency. 
     \item Dominant FFT peak positions therefore remain approximately unchanged.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.24\linewidth]{8_0.png}\hfill
+    \includegraphics[width=0.24\linewidth]{8_90.png}\hfill
+    \includegraphics[width=0.24\linewidth]{8_162.8.png}\hfill
+    \includegraphics[width=0.24\linewidth]{8_180.png}
+\end{figure}
+f=250mm, D=7mm, d=12mm, $\lambda$=532nm, rel pahse = 0/90/162.8/180 degrees
+\hrule
 
 \subsection*{9. Unequal beam intensities and fringe visibility}
 \begin{itemize}
@@ -206,6 +252,11 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Measure adjacent maxima and minima near the center to minimize envelope effects.
     \item Maximum fringe visibility requires equal intensities as well as coherence between the interfering beams.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{9.png}
+\end{figure}
+\hrule
 
 \subsection*{10. 2-beam to 6-beam interference}
 \begin{itemize}
@@ -216,6 +267,7 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Symmetric masks produce overlapping spatial freq contributions because different aperture pairs can have identical separation vectors.
     \item So, counting FFT peaks alone is insufficient to determine the number of apertures.
 \end{itemize}
+\hrule
 
 \subsection*{11. Asymmetric masks and reconstruction ambiguity}
 \begin{itemize}
@@ -224,11 +276,19 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item The Fourier intensity measurement loses phase information. 
     \item $\therefore$ a perfect intensity reconstruction does not necessarily prove that the retrieved mask geometry is unique.
 \end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.32\linewidth]{11_1.png}\hfill
+    \includegraphics[width=0.32\linewidth]{11_2.png}\hfill
+    \includegraphics[width=0.32\linewidth]{11_pattern.png}
+\end{figure}
+\hrule
 
 \subsection*{12. Lens clipping}
 \begin{itemize}
     \item If focusing lens cannot accommodate entire beamlet distribution, we get reduced transmission, distorted diffraction envelopes, additional diffraction structures and shifted/broadened FFT peaks.
 \end{itemize}
+\hrule
 
 \subsection*{13. CW vs broadband UF pulses}
 \begin{itemize}
@@ -243,6 +303,7 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item FFT spatial freq contributions broaden.
     \item Every spectral component generates its own interference period. Their combined camera intensity can exhibit reduced fringe visibility, especially farther from the central maximum.
 \end{itemize}
+\hrule
 
 \subsection*{14. Relative temporal delay b/w beamlets}
 \begin{itemize}
@@ -250,6 +311,7 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Away from the optical axis, local geometrical delay can change the overlap.
     \item $\therefore$ even when 2 UF beams overlap perfectly in space, they must also overlap in time to generate strong interference.
 \end{itemize} 
+\hrule
 
 \subsection*{15. Chirp and GDD}
 \begin{itemize}
@@ -260,6 +322,7 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item 2 pulses can produce the same camera image but have completely different temporal intensity distributions and peak powers.
     \item This distinction is extremely important for nonlinear interactions and HHG, which depend strongly on instantaneous intensity.
 \end{itemize}
+\hrule
 
 \subsection*{16. Camera resolution, magnification and aliasing}
 \begin{itemize}
@@ -270,6 +333,7 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Mathematically correct reconstruction algorithm can return incorrect results if the original image is undersampled. 
     \item Increasing magnification improves sampling, but reduces the object plane field of view for a fixed sensor ROI.
 \end{itemize}
+\hrule
 
 \subsection*{17. Camera noise, exposure and saturation}
 \begin{itemize}
@@ -277,10 +341,10 @@ Because broadband pulses carry a continuum of wavelengths simultaneously and ene
     \item Not every peak in an experimental FFT corresponds to a physical aperture pair. Some arise from noise, clipping or detector saturation.
     \item Solution for algorithm - Repeat runs with Hann window enabled and disabled to examine trade off b/w spectral leakage and freq resolution.
 \end{itemize}
-`,
+\hrule`,
   },
   {
-    id: "2",
+    id: "3",
     title: "",
     content: String.raw``,
   },
