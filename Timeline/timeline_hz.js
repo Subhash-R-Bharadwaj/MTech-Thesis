@@ -1,5 +1,32 @@
 const timelineEvents = [
   {
+    id: 55,
+    date: "07/12/2026-11/12/2026",
+    title: "Studying and Algorithm Optimization",
+    content:
+      "Understanding broadband wavelength effects in interference nad interactions. Incorporating into algorithm for better reconstruction of mask geometry. Using data from OPTICS LAB GUI simulation.",
+  },
+  {
+    id: 54,
+    date: "27/11/2026 - 04/12/2026",
+    title: "Sem III Review",
+    content: "Went to Pune for review.",
+  },
+  {
+    id: 53,
+    date: "26/11/2026",
+    title: "Fringes with Astrella",
+    content:
+      "Got beamtime thanks to Prashant sir. Mukesh helped align and setup Astrella beam with my setup at low energies using HWP and NPBS. He left and Prashant sir came to check at 13:00. Told me that the alignment is garbage and all my readings and data will have aberrations. He spoke of Fresnel-Fraunhofer transition, optical image measurement of apertures and more. Spent time in lab till 18:00 trying to align and collect data but found it very difficult without stage and also 1st time.",
+  },
+  {
+    id: 52,
+    date: "23/11/2026 - 25/11/2026",
+    title: "Data Analysis",
+    content:
+      "Optmizing algorithm to return reconstructed geometry using calibration data. Working decently for CW monocromatic",
+  },
+  {
     id: 51,
     date: "19/11/2026 - 20/11/2026",
     title: "Data Analysis",

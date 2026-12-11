@@ -27,6 +27,9 @@ const eventDictionary = {
       \item Got USAF resolution target and placed it at exact object plane. Captured images using white light.
       \item USAF patterns have slight error because of manual movement at object plane as I don't have access to a stage.
       \item USAF image pattern analysis done. Group 5, Element 1. Measured ~40px width and got 1px ~ 0.3906um.
+      \item Using this, calculated magnification of system and used it to calculate hole diameters from fringe analysis. Got good agreement with actual hole diameters.
+      \item Data collection for the 1st time using Astrella beam.
+      \item Understanding broadband wavelength and optmizing algorithm for better reconstruction of fringes. Using data from OPTICS LAB GUI simulation.
     \end{enumerate}`,
   },
   phase2: {

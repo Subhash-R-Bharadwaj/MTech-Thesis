@@ -1058,4 +1058,28 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=3",
     keywords: [],
   },
+  {
+    title: "Physical Interaction of Light - Apertures, Surfaces, Plasma, ...",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=4",
+    keywords: [],
+  },
+  {
+    title: "Wavefront",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=5",
+    keywords: [],
+  },
+  {
+    title: "Wavelength-Dependent Interaction",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=6",
+    keywords: [],
+  },
+  {
+    title: "Longitudinal Extent of Interaction - depending on pulse duration",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=7",
+    keywords: [],
+  },
 ];

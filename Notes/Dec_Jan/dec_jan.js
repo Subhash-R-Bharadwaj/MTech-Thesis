@@ -628,6 +628,271 @@ f=250mm, D=7mm, d=12mm, $\lambda$=532nm, rel pahse = 0/90/162.8/180 degrees
   },
   {
     id: "4",
+    title: "Physical Interaction of Light - Apertures, Surfaces, Plasma, ...",
+    content: String.raw`\subsection*{Physical Interaction of Light - Apertures, Surfaces, Plasma, ...}
+All interactions arise from same foundation - Maxwell's equations coupled to how charges respond to incident electric field and re-radiate secondary waves.
+\newline
+What changes b/w apertures/surface/plasma is where charges sit and how freely they can move - 
+\begin{itemize}
+    \item Apertures - hard spatial truncation.
+    \item Surfaces - bound/conductive electrons locked to a sharp interface.
+    \item Plasma - unbound collective electrons responding dynamically to field itself.
+\end{itemize}
+\textbf{Light with Apertures - Spatial Truncation \& Diffraction}
+\begin{itemize}
+    \item An unobstructed plane wave propagates in a straight line only because the secondary spherical wavelets emitted from every point on the wavefront interfere constructively in the forward direction and cancel laterally.
+    \item Inserting an opaque aperture removes the outer wavelets, destroying that lateral cancellation so the remaining field spills sideways into the geometric shadow.
+    \item In wavevector(k-space) terms, an aperture multiplies the incident field by a sharp spatial window $t(x,y)$.
+    \item By the spatial Fourier uncertainty relation($\Delta x \cdot \Delta k_x \gtrsim \frac{1}{2}$), pinching a beam to a finite width $a$ forces it to acquire a spread of transverse wavevectors $\Delta k_\perp \sim 1/a$, causing angular divergence $\theta \sim \lambda / a$.
+    \item A third equivalent picture(Young–Rubinowicz boundary diffraction) treats the diffracted field as the interference between the unobstructed geometric beam and a boundary wave scattered directly from the sharp rim of the aperture.
+\end{itemize}
+\textbf{Light with Surfaces - Boundary Conditions, Reflection \& Skin Depth}
+\begin{itemize}
+    \item When light strikes a flat material interface, the incident electric field drives bound electrons(in a dielectric) or conduction electrons(in a metal) near the surface. 
+    \item Those oscillating charges re-radiate secondary waves both backward and forward. 
+    \item Inside the medium, the re-radiated wave completely cancels the original vacuum wave traveling at $c$ and replaces it with a new wave traveling at $c/n$(Ewald–Oseen extinction theorem); backward, the superposition forms the reflected wave.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{aperture-surface.jpeg}
+\end{figure}
+\textbf{Light with Plasma - Collective Free Electron Response}
+\begin{itemize}
+    \item Once a laser field grows strong enough to strip electrons off atoms($I \gtrsim 10^{12}\text{–}10^{14}\text{ W/cm}^2$ via multiphoton or tunnel ionization), the medium becomes a plasma - a quasineutral soup of light, mobile free electrons $m_e$) and heavy, nearly immobile ions($M_i \gg m_e$).
+    \item Plasma can be described as a dielectric whose atomic binding frequency has dropped to zero($\omega_0 = 0$). 
+    \item Free electrons have no spring tying them to a specific nucleus; restoring force is collective electrostatic attraction to the positive ion background whenever electrons are displaced.
+    \item That collective spring has a single natural frequency, the electron plasma frequency $\omega_p$:
+    $$\omega_p = \sqrt{\frac{n_e e^2}{\varepsilon_0 m_e}}$$
+    \item If the laser oscillates faster than the electrons can collectively rearrange($\omega > \omega_p$) - wave propagates right through.
+    \item If the laser oscillates slower than $\omega_p$($\omega < \omega_p$) - electrons respond fast enough to screen out the incoming electric field completely, reflecting the light like a metallic mirror.
+    \item Plasma interaction id classified under 3 regimes - underdense plasma; critical surface and oblique turning point; overdense plasma.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{plasma.jpeg}
+\end{figure}
+\hrule
+`,
+  },
+  {
+    id: "5",
+    title: "Wavefront",
+    content: String.raw`\subsection*{Wavefront}
+Geometric surface connecting all points in space that oscillate together - having the exact same optical phase at a given instant in time.
+\newline
+Intensity $\to$ where energy of light field is; wavefront $\to$ where energy is going next and how cleanly will it interfere/focus.
+\newline\linebreak
+\textbf{How Wavefront Steers Light?}
+\begin{itemize}
+    \item In ordinary uniform materials like air/vacuum/glass, light always marches strictly perpendicular to its wavefront.
+    \item Can be pictured by a marching band walking shoulder-to-shoulder across a field:
+    \begin{itemize}
+        \item If every marcher moves at the exact same speed, the line stays straight and marches straight ahead - flat, collimated plane wave.
+        \item If the marchers in the middle suddenly slow down while the marchers on the outside keep sprinting on dry grass, the straight line bends inward into a concave bowl. Because every marcher keeps stepping straight ahead relative to their own shoulders, the entire band automatically converges toward a single point
+    \end{itemize}
+    \item Marching band picture explains almost every focusing/defocusing mechanism in optics.
+    \item Convex lens - Focus:
+    \begin{itemize}
+        \item Glass slows light down. Because a convex lens is thickest in the middle and thin at the rim, the center of an incoming flat wavefront spends more time slogging through glass while the outer edges zip ahead through air.
+        \item By the time the light exits the back of the lens, the flat sheet has been bent into a concave bowl curving inward—so the wave naturally collapses to a focal spot.
+    \end{itemize}
+    \item Plasma - Defocuses a laser:
+    \begin{itemize}
+        \item When a bright laser beam ionizes gas along its core, the electron plasma is densest right along the center axis and thinner toward the edges. 
+        \item Inside an underdense plasma, the wave crests actually travel faster where the plasma is denser. Now the center of the wavefront sprints ahead of the edges, bulging outward into a convex dome that sprays the beam apart.
+    \end{itemize}
+    \item Curved mirror - Focus:
+    \begin{itemize}
+        \item A concave mirror doesn't slow light down at all — just makes the center of the beam travel a slightly longer physical distance to reach the recessed middle of the mirror before bouncing back. 
+        \item Same result(center lags behind edges, forming an inward-curving bowl), with zero glass dispersion.
+    \end{itemize}
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{wavefront.jpeg}
+\end{figure}
+\textbf{At Focus - Wavefront becomes flat}
+\begin{itemize}
+    \item In simple ray diagrams, converging light shrinks to a point. In reality, diffraction forbids squeezing a wave to 0 width.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{focus.jpeg}
+    \end{figure}
+    \item Approaching focus - wavefront is a concave bowl; collapsing inwards.
+    \item Leaving focus - past the tight spot, beam expands outward; wavefront bulges forward as convex.
+    \item At focal waist - To smoothly flip from concave to convex without tearing the EM field apart, wavefront has to unwind and pass through being completely flat.
+    \item Practical lab consequence: flat target(thin liquid sheet/foil) right at the focal waist, every point across the focal spot hits the target in unison at the exact same optical phase. Move the target slightly ahead of or behind the waist, and the curved wavefront makes the center and outer edges of the spot arrive out of sync.
+\end{itemize}
+\textbf{Wavefront Aberrations}
+\begin{itemize}
+    \item Ideal focusing - every patch of light from the center and the rim travels the exact same optical time to reach the focal point, piling up in perfect lockstep to build the tightest, brightest possible spot; perfectly spherical bowl.
+    \item Reality focusing(tilted mirror, heated amplifier crystal, imperfect lens, warm air currents) - because light still marches perpendicular to whatever local slope the wavefront has, dented patches point slightly off-target and arrive out of phase. Every classic optical aberration is just a distinct physical dent in the wavefront bowl.
+    \begin{itemize}
+        \item Tilt - bowl is still perfect; aimed slightly sideways; focal spot stays sharp but shifted off-center.
+        \item Defocus - bowl is evenly shallow/deep; focus is clean but slightly upstream/downstream than where wanted.
+        \item Astigmatism - bowl is squeezed; curved more sharply horizontally than vertically; horizontal slices come to focus at a different point than vertical slices; beam collapses to horizontal line, then blur, then vertical line, never clean dot.
+        \item Coma - one side of bowl bends more steeply than other; rays from different rings stack up shifted to one side, smearing the spot into bright pinpoint head with tail - like a comet.
+        \item Spherical Aberrations - bends the outer rim slightly more compared to center; edge rays cross axis early than central rays; leaves a fuzzy bright core surrounded by wasted halo rings.
+    \end{itemize}
+    \item Wavefront aberrations do not destroy/absorb laser energy - they misplace it.
+    \item Even a tiny warp of a fraction of a wavelength breaks the lockstep arrival at the center, draining peak intensity out of the focal spot and dumping it into useless side-lobes.
+\end{itemize}
+\textbf{How to see/measure a wavefront?}
+\newline
+Eye/camera sensor only respond to brightness; they are completely blind to phase. To measure a wavefront, every diagnostic tricks the invisible phase shape into showing up as visible brightness shifts
+\begin{enumerate}
+    \item Measuring local slopes - Shack-Hartmann:
+    \begin{itemize}
+        \item Place a small grid of microlenses across the beam. Each lenslet grabs one small tile of the wavefront and focuses it onto a camera. 
+        \item If tile is flat, the dot lands dead center behind the lenslet; if tile is tilted, the dot shifts sideways. 
+        \item Reading all those sideways shifts gives the slope of the entire wavefront, which can be stitched together into a 3D surface.
+    \end{itemize}
+    \item Measuring height contours - Interferometry:
+    \begin{itemize}
+        \item Overlap unknown wavy wavefront with a known flat reference wavefront.
+        \item Wherever $\Delta\phi=0$ - bright stripe; wherever $\Delta\phi\neq0$ - dark stripe. 
+        \item Those fringes act exactly like elevation contour lines on a topographic map.
+    \end{itemize}
+    \item Watching how beam morphs - Phase retrieval
+    \begin{itemize}
+        \item Wavefront dictates where the beam goes next. By taking brightness snapshots at 2 or more planes(before a lens and at focus), can work backward to deduce the exact wavefront shape that must have steered the light from one pattern into the other.
+    \end{itemize}
+\end{enumerate}
+\hrule
+`,
+  },
+  {
+    id: "6",
+    title: "Wavelength-Dependent Interaction",
+    content: String.raw`\subsection*{Wavelength-Dependent Interaction}
+Longer wavelengths(redder end of a pulse) always bend wider around obstacles and build wider interference stripes, while shorter wavelengths(bluer end) stay tighter and pack into narrower stripes. 
+\newline
+A \textbf{monochromatic CW} laser carries only one ruler, so every fringe and diffraction ring stays sharp everywhere. An \textbf{UF broadband} pulse carries a whole stack of rulers simultaneously inside a single fleeting burst — so every obstacle, aperture, or crossing beam triggers a stack of slightly different scaled patterns right on top of each other.
+\newline\linebreak
+\textbf{Broadband Interference - why fringes fade away from center?}
+\newline
+When 2 monochromatic CW beams cross at an angle on a flat target, high contrast light and dark stripes blanket the entire overlap area from edge to edge. Replace them with two identical broadband UF pulses, and the stripes appear crisp only right in the middle before rapidly fading into a flat, uniform glow on both sides.
+\newline
+When 2 copies of the same UF pulse cross at an angle on a screen/target, we can understand what happens from 2 completely different pictures - 
+\begin{itemize}
+    \item Freq Picture - stacking different rulers
+    \begin{itemize}
+        \item On a normal time averaging camera, each color inside the broadband pulse interferes only with its own matching color from the second beam. 
+        \item Red paints wide bright-dark stripes; green paints medium stripes; blue paints tight stripes. 
+        \item Right at the dead center where both beams traveled the exact same distance — every single color hits a bright peak together, creating a crisp, bright central fringe. 
+        \item Step outward stripe by stripe, and the wider red stripes gradually pull ahead of the tighter blue stripes. 
+        \item A handful of fringes out, red's bright peak lands directly on top of blue's dark trough - all the colors average out, and the stripes cancel and washout to flat gray.
+    \end{itemize}
+    \item Time Picture - 2 thin planes crossing
+    \begin{itemize}
+        \item UF pulse in real time: a 30fs pulse is a paper-thin plane of light only about 9um thick flying through space. 
+        \item When 2 wide beams carry 2 tilted planes down onto a flat target, those 2 planes only physically touch each other in a narrow central zone where both arrive at the exact same instant. 
+        \item Out toward the left and right edges of the target, one plane hits the surface and vanishes before the 2nd plane even arrives. 
+        \item 2 pulses that never meet in time cannot interfere — so the outer wings simply record the smooth sum of two separate hits.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{2picture.png}
+    \end{figure}
+    \item A narrower spectrum(longer pulse) means red and blue rulers are nearly identical(so stripes stay in sync for many cycles) and the light planes are much thicker(so they overlap across a wider stretch of the target).
+    \item A broader spectrum(shorter pulse) means the color rulers disagree immediately and the planes are razor-thin, confining high contrast fringes tightly around the exact zero delay center.
+\end{itemize}
+\textbf{Broadband Diffraction - apertures/masks/gratings}
+A] Single Aperture - pinhole, slit, iris, ...
+\begin{itemize}
+    \item Far-field(focus/Fraunhofer): Bluer part of the pulse stays tucked into a slightly tighter central spot with closer dark rings; the redder part fans out into a wider central spot with wider rings. 
+    \item Overlapping causes - 
+    \begin{itemize}
+        \item Null fill-in - Pitch black dark rings of a monochromatic Airy disk disappear; where blue drops to zero, red still has brightness, softening the sharp zeros into shallow dips.
+        \item Chromatic halo(spatial color shift) - Right on the central axis, the beam leans slightly bluer(where blue concentrates its energy tighter), while the outer halo of the focal spot leans noticeably redder; Right near one of the dark diffraction rings, a tiny shift in detector position can flip the local spectrum from strongly red shifted to strongly blue shifted, an effect called a spectral switch.
+    \end{itemize}
+    \item Near-field(Fresnel): Clipping a monochromatic CW beam with an iris creates concentric Fresnel rings downstream; Because each color in a broadband pulse places those near-field ripples at slightly different positions, their peaks and valleys partially average out — meaning broadband UF pulses naturally smooth out harsh Fresnel edge ringing better than monochromatic CW beams.
+\end{itemize}
+B] Periodic mask/Diffraction grating
+\begin{itemize}
+    \item Multi-hole mask or grating puts both effects on stage at once: each individual hole spreads light by diffraction, while waves from neighboring holes interfere to channel energy into sharp directions(diffraction orders).
+    \item 0th order(straight through): Every color travels the exact same distance from every slit, so all colors stay locked together — no color fanning, and the pulse stays upright.
+    \item Higher orders($\pm 1^st, \pm 2nd, \dots$): To line up crest-to-crest from neighboring slits, longer wavelengths must bend to steeper angles than shorter wavelengths. Every non-zero order fans out into a miniature rainbow — blue closer to the axis, red kicked farther out.
+    \item UF penalty(pulse-front tilt): In a CW beam, a grating just redirects the beam cleanly. In an UF broadband beam, fanning colors into different angles drags one side of the light plane behind the other, tilting the pulse front and stretching the pulse duration dramatically; unless catch the rainbow with a second matched grating(the exact trick behind UF pulse compressors) or focus the beams carefully back into overlap.
+\end{itemize}
+\textbf{Summary}
+\begin{itemize}
+    \item \textbf{1. 2-beam crossing} - CW: High contrast fringes across the entire spatial overlap. UF: Crisp fringes only near equal path center; rapid washout outside pulse overlap
+    \item \textbf{Single aperture far-field} - CW: Sharp dark nulls(zeros) and uniform color everywhere. UF: Dark nulls partially fill in; slightly bluer core and red-tinted outer halo.
+    \item \textbf{Near-field aperture clipping} - CW: Harsh, high contrast Fresnel edge ripples. UF: Ripples partially smoothed out as different colors shift slightly.
+    \item \textbf{Periodic mask/grating} - CW: Clean, sharp diffracted beams at fixed angles. UF: 0th order stays intact; higher orders fan into rainbows and pick up pulse-front tilt.
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "7",
+    title: "Longitudinal Extent of Interaction - depending on pulse duration",
+    content: String.raw`\subsection*{Longitudinal Extent of Interaction - depending on pulse duration}
+Light travels at a fixed finite speed(~ 0.33um/fs, ~ 30cm/ns), the duration of a pulse directly dictates how long the actual train of light is.
+\newline
+That physical thickness along the direction of travel is the longitudinal extent of the pulse and it completely changes how light interacts with targets, optics, and other beams.
+\newline\linebreak
+\textbf{Physical Scale}
+\begin{itemize}
+    \item CW - unbroken, effectively infinite stream; same CW touches laser output, mirrors, target all at the same time.
+    \item ns pulse - about 1.5m long; travels approx half an optic table; front tip can hit a target, bounce back and travel all the way back while tail hasn't even left the lens yet.
+    \item ps pulse - about 300um=0.3mm long; roughly thickness of 3 sheets of paper.
+    \item fs pulse - about 9um long; thinner than single human hair, containing only about a dozen optical wave cycles;
+\end{itemize}
+\textbf{How Longitudinal Extent Governs Physical Interactions}
+A] Pulse length vs target thickness(Thick optics vs Ultra-thin sheets)
+\begin{itemize}
+    \item Comparing the pulse's longitudinal thickness against the thickness of whatever it hits immediately tells you whether the front and back of the object can talk to each other optically
+    \item Thick target:
+    \begin{itemize}
+        \item Send a 30fs pulse(9um thick) through a 1mm glass window. Part of the plane reflects off the front face immediately; the rest travels through the glass, bounces off the back face, and exits a full 2mm behind the first reflection. 
+        \item Because the 2 reflected planes are separated by empty space, they never touch and cannot interfere. That is why thick glass windows doesn't produce annoying Fabry–Pérot etalon fringes with fs pulses the way they do with CW lasers. 
+        \item Inside a long gas jet, the pulse also only illuminates one thin moving slice at a time — meaning any plasma wake or disturbance forms strictly behind the passing plane.
+    \end{itemize}
+    \item Ultra-thin target:
+    \begin{itemize}
+        \item Send that exact same 9um plane onto a sub-um or 1um liquid sheet or foil. The front face reflection hasn't finished leaving before the back face reflection catches right up to it. 
+        \item The 2 reflections physically overlap in space, so thin-film interference still happens and the entire thickness of the sheet feels the laser field simultaneously.
+    \end{itemize}
+\end{itemize}
+B] 2 Beam Overlap Volume and Timing Sensitivity
+\begin{itemize}
+    \item Whenever 2 beams cross(at an angle to write an interference grating, or head-on in a colliding-pulse setup), the interaction only happens where both beams exist at the same place and the same time.
+    \item CW - Wherever the 2 beam cylinders intersect geometrically, light is present in both beams continuously. The entire glowing crossing diamond participates at once, and OPL matching barely matters.
+    \item fs pulses - 2 thin planes crossing in mid air only touch inside a tiny, fleeting overlap zone that zips across the crossing region in tens of fs. If one beam's path is just 15um longer than the other's(less than a human hair!), one plane flies right through the intersection before the other arrives and the interaction disappears completely.
+    \item Head-on collisions - When 2 pulses fly straight at each other, they sweep past each other at twice the speed of light relative to one another, squeezing their longitudinal overlap slice down to half a single pulse length(just ~4.5um for 30fs pulses). 
+\end{itemize}
+C] Frozen Matter vs Evolving Matter
+\begin{itemize}
+    \item Longitudinal extent doesn't just limit geometry; it determines how much time the target has to physically move while the light is still arriving.
+    \item ns pulses(~ m long): 
+    \begin{itemize}
+        \item As soon as the leading edge hits a solid/liquid, it heats the surface, melts it, boils atoms off, and expands a cloud of hot plasma micrometers outward into vacuum. 
+        \item The remaining 95\% of the pulse still arriving ns later never even touches the original sharp surface; it plows into an expanding, blurry plasma plume, creating wide heat-affected zones and shockwaves.
+    \end{itemize}
+    \item fs pulses(~ um thin): 
+    \begin{itemize}
+        \item The entire 9um plane sweeps through and vanishes before heavy atomic nuclei have time to budge by even a fraction of an atom's width; Electrons absorb the energy and ionize instantaneously, while the ions stay frozen in place during the entire pulse. 
+        \item That is why fs pulses can turn a flat liquid sheet into a razor-sharp, solid density plasma mirror without hydrodynamic blur during the main interaction and why fs micromachining leaves crisp, melt-free edges.
+    \end{itemize}
+\end{itemize}
+\textbf{Summary}
+\begin{enumerate}
+    \item \textbf{CW} $\to$ length in air: eff. ∞; physical shape: endless unbroken wave; 2beam overlap: full geometric crossing diamond; target matter response: steady state heating, thermal equilibrium.
+    \item \textbf{ns} $\to$ length in air: cm-m; physical shape: ~long spanning table; 2beam overlap: full crossing volume, loose timing; target matter response: heavy hydrodynamic expansion \& plasma blow-off during the pulse.
+    \item \textbf{ps} $\to$ length in air: 100s 0f um; physical shape: short bullet; 2beam overlap: sub-mm overlap, moderate timing; target matter response: transition regime, ions begin moving and expanding.
+    \item \textbf{fs} $\to$ length in air: um; physical shape: thin plane; 2beam overlap: small fleeting overlap, micron-level delay precision; target matter response: ions virtually freeze, crisp solid/liquid density surface.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{targets.png}
+\end{figure}
+\hrule
+`,
+  },
+  {
+    id: "8",
     title: "",
     content: String.raw``,
   },
