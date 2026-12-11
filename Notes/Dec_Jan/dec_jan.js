@@ -345,6 +345,289 @@ f=250mm, D=7mm, d=12mm, $\lambda$=532nm, rel pahse = 0/90/162.8/180 degrees
   },
   {
     id: "3",
+    title: "Algorithm flow : c-10-broadband-withCAD.py",
+    content: String.raw`\section*{Algorithm flow : c-10-broadband-withCAD.py}
+\subsection*{Overall Flow}
+\begin{enumerate}
+    \item Input: exp image + laser and optical parameters
+    \item Image processing: cropping, background removal
+    \item 2D FFT analysis: extracting spatial freq and orientation
+    \item Initial mask reconstruction: generate possible geometries
+    \item Iterative optimization
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{iterative_flow.png}
+    \end{figure}
+    \item Final reconstructed mask
+    \item CAD validation
+    \item Final plots and error analysis
+\end{enumerate}
+\hrule
+
+\subsection*{Libraries}
+\begin{itemize}
+    \item NumPy	- Mathematical calculations, arrays and FFT
+    \item SciPy	- Optimization, filtering and Bessel functions
+    \item Matplotlib - Generating plots
+    \item OpenCV - Sampling image intensity
+    \item Tifffile - Reading experimental TIFF images
+    \item Itertools - Generating possible combinations of holes
+    \item Argparse - Accepting inputs from the terminal
+    \item JSON - Saving numerical results
+    \item CSV - Reading measured wavelength spectra and camera response
+    \item Pathlib -	Managing files and folders
+\end{itemize}
+\hrule
+
+\subsection*{Defining experimental parameters}
+\begin{itemize}
+    \item Define laser wavelength type, focal length, pulse duration, pixel pitch, etc.,
+    \item Can also set relative phase, beam delays, GDD, etc.,
+\end{itemize}
+\hrule
+
+\subsection*{Defining actual mask}
+\begin{itemize}
+    \item Set CAD values for validation.
+    \item Only number of holes is used before reconstruction. Distances and diameters are used only for comparison and validation.
+\end{itemize}
+\hrule
+
+\subsection*{Understanding laser spectrum}
+\begin{itemize}
+    \item Determines which wavelengths to consider for simulation.
+    \item For monochromatic CW - considers only 1 $\lambda$ with 100\% weight.
+    \item For broadband UF - program constructs wavelength distribution using either:
+    \begin{itemize}
+        \item Measured spectrum supplied through a CSV file.
+        \item Specified spectral bandwidth.
+        \item Estimated spectrum based on pulse duration, assuming a transform-limited Gaussian pulse.
+    \end{itemize}
+    \item Here, program uses 3rd method.
+    \item For 800nm, 30fs pulse - estimated spectral FWHM is approximately 31.4nm, under the transform-limited Gaussian assumption.
+    \item Program also accounts for known relative temporal delays and GDD b/w beamlets; these can introduce $\lambda$-dependent phase differences.
+    \item Result is a set of wavelengths and their respective weights, which will later be used in the forward simulation.
+\end{itemize}
+\hrule
+
+\subsection*{Reading and cropping image}
+\begin{itemize}
+    \item Tiff image is converted to numerical matrix - every pixel becomes number representing the intensity recorded by the camera.
+\end{itemize}
+\hrule
+
+\subsection*{Image processing}
+\begin{itemize}
+    \item Exp image contains 2 main features - 
+    \begin{itemize}
+        \item Rapid intensity variations - interference fringes
+        \item Slow intensity variations - diffraction envelope and background
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{intensity_features.png}
+    \end{figure}
+    \item Program separates both by Gaussian fitting. Program performs \textbf{high pass filtering}: $I_{HP}=I_{original}-I_{smoothed}$
+    \item Also estimates center of illumination using weighted centroid calculation.
+    \item Necessary because slow variations in intensity can dominate FFT and make interference related freq harder to identify.
+    \item Output is enhanced fringe image, estimated illumination envelope and its center.
+\end{itemize}
+\hrule
+
+\subsection*{2D FFT}
+\begin{itemize}
+    \item Actual inverse reconstruction - gets freq pairs.
+    \item Also performs: 
+    \begin{itemize}
+        \item Hann window - Reduces artificial frequencies caused by image edges
+        \item Zero padding(4X) - Provides a more finely sampled FFT
+        \item FFT shift - Moves 0 spatial freq to the center
+        \item DC suppression - Removes dominant low freq information from peak searching
+        \item Peak detection - Identifies prominent spatial freq
+        \item Peak suppression - Avoids repeatedly detecting the same peak
+    \end{itemize}
+    \item Output is spatial freq vectors, orientations and magnitudes.
+\end{itemize}
+\hrule
+
+\subsection*{Converting FFT info to physical dimensions}
+\begin{itemize}
+    \item Uses $\Lambda=\frac{\lambda f}{d}$. Considers pixel size from calibration.
+    \item For broadband - FFT conversion initially uses the central wavelength.
+    \item The $\lambda$-dependent effects are accounted for later during broadband refinement.
+    \item Get estimated physical separation vectors b/w different hole pairs.
+\end{itemize}
+\hrule
+
+\subsection*{Generating possible geometries}
+\begin{itemize}
+    \item $N_{pairs}=\frac{N(N-1)}{2}$
+    \item FFT does not directly tell which freq belongs to which hole pair.
+    \item It provides vectors, but program must arrange these vectors into a physically consistent geometry.
+    \item Program places one hole at the origin, tries different combinations and signs of separation vectors, and checks whether the remaining hole-pair distances are consistent with the FFT information.
+    \item With current settings, it:
+    \begin{itemize}
+        \item Generates possible geometries.
+        \item Shortlists up to 100 geometrically ranked candidates.
+        \item Compares their approximate interference signals with the image.
+        \item Selects up to 5 distinct candidates for further optimization. 
+    \end{itemize}
+    \item Initial geometries are called seeds. Original CAD dimensions are not used.
+\end{itemize}
+\hrule
+
+\subsection*{Initial harmonic and coherent fitting}
+\begin{itemize}
+    \item Initial FFT derived mask is not accurate. Code follows 2 stage optimization.
+    \item \textbf{Harmonic Fitting}:
+    \begin{itemize}
+        \item Models individual fringe contributions using sine and cosine functions.
+        \item Estimates spatial freq and initial phases.
+        \item Relatively simple mathematical model
+    \end{itemize}
+    \item \textbf{Coherent Fitting}:
+    \begin{itemize}
+        \item Models the combined electric fields of all beamlets.
+        \item Refines relative positions, amplitudes and phases.
+        \item More physically constrained optical model.
+        \item Follows basic interference principle: $I=|E_1+E_2+...+E_N|^2$
+        \item Repeatedly changes the parameters until the calculated high pass intensity pattern matches the exp pattern.
+    \end{itemize}
+\end{itemize}
+\hrule
+
+\subsection*{Estimating hole diameters}
+\begin{itemize}
+    \item Program estimates radius at which the smoothed intensity drops to half its central value and uses this to obtain an initial aperture diameter.
+    \item Only starting estimate. Diameter is optimized further.
+\end{itemize}
+\hrule
+
+\subsection*{Physical forward modeling}
+\begin{itemize}
+    \item Program now has an estimated mask containing approx hole locations, diameters, phases and amplitudes. Instead of working backward from the interference pattern, it temporarily works forward.
+    \item For every hole, it calculates circular aperture diffraction field using Airy field expression:
+    $$A_j=\frac{2J_1(u_j)}{u_j}$$
+    \item Electric field of each beamlet incorporates its amplitude, diffraction envelope and phase:
+    $$E_j=a_j A_j e^{i\phi_j(r)}$$
+    \item All the beamlet fields are then added:
+    $$I_{predicted}=B+G\left|\sum_{j=1}^{N}E_j\right|^2$$
+    \item Output is theoretical interference image generated from estimated mask geometry.
+    \item Program compares this with original exp image data.
+\end{itemize}
+\hrule
+
+\subsection*{Iterative optimization}
+\begin{itemize}
+    \item Performs NLS - fits a model that is non-linear in its parameters to data by minimizing the sum of squared residuals b/w observed and predicted values.
+    \item Program changes the estimated parameters, generates a new interference pattern, and checks whether the error decreases.
+    \item Quantity that is minimized is mean squared error:
+    $$MSE=\frac{1}{N}\sum_{i=1}^N\left(I_{exp,i}-I_{pred,i}\right)^2$$
+    \item Optimization adjusts multiple parameters simultaneously - hole coordinates, diameters, relative amplitudes, relative phases, background, intensity gain and diffraction center.
+    \item For 3 and 4-hole masks, the code initially fits a common diameter for all apertures. It then allows individual diameters to vary if FIT\_DIAMETERS = "individual".
+\end{itemize}
+\hrule
+
+\subsection*{Broadband refinement}
+\begin{itemize}
+    \item Interference patterns produced by different wavelengths have slightly different fringe spacings and diffraction envelopes.
+    \item Program performs 2 operations:
+    \begin{itemize}
+        \item \textbf{Coherent summation} - For each individual $\lambda$, electric fields from all beamlets are added coherently
+        $$I(\lambda)=\left|\sum_j E_j(\lambda)\right|^2$$
+        \item \textbf{Spectral intensity integration} - Intensities corresponding to different $\lambda$ are  added according to spectral weights
+        $$I_{camera}=\sum_k w_k I(\lambda_k)$$
+    \end{itemize}
+    \item This models the time integrated intensity recorded by the camera, rather than the instantaneous fs-scale electric field.
+    \item Mask geometry is then optimized again using this broadband model.
+    \item For 4-hole configuration, the program effectively follows: central $\lambda$ reconstruction $\to$ broadband simulation $\to$ broadband optimization $\to$ final reconstruction.
+    \item For 2 holes, broadband integration is incorporated from the initial fitting stages.
+\end{itemize}
+\hrule
+
+\subsection*{2-hole mask solver}
+\begin{itemize}
+    \item Program contains a separate reconstruction method for 2-hole masks, especially when their dia are unequal.
+    \item When the dia are unequal, each hole produces a different diffraction envelope. Assuming one common envelope can therefore introduce errors.
+    \item This dedicated section uses the 2-beam interference expression:
+    $$I=I_1+I_2+2\sqrt{I_1I_2}\cos(\Delta\phi)$$
+    \item Actual implementation uses signed Airy field amplitudes to account for their diffraction behavior.
+    \item It independently fits both hole dia, their separation vector, relative phase and amplitude.
+    \item It also uses an analytical Jacobian, which tells the optimizer how changes in individual parameters affect the predicted intensity; helps the optimizer make more informed adjustments.
+\end{itemize}
+\hrule
+
+\subsection*{Optional FFT refinement}
+\begin{itemize}
+    \item Until this stage, the final optimization mainly compares exp and predicted intensity values in the image plane. This optional section compares image and FFT plane.
+    \item It calculates the FFT of the simulated interference image and compares the full selected 2D spectrum with the exp FFT.
+    \item This is different from simply matching a few FFT peaks - Refinement is accepted only if spectral agreement improves without significantly degrading the intensity fit.
+    \item In code FFT\_REFINEMENT=False. Hence, optional.
+\end{itemize}
+\hrule
+
+\subsection*{CAD validation}
+\begin{itemize}
+    \item Calculates every reconstructed hole-pair separation.
+    \item Tests possible assignments between reconstructed holes and CAD hole labels. Finds the assignment giving the lowest distance error.
+    \item Generates the reference CAD geometry. Rotates/reflects the reference geometry to visually align it with the reconstructed mask.
+    \item Calculates the dimensional errors. 
+    \item Does not resize the reconstructed mask to match CAD.
+    \item Errors:
+    \begin{itemize}
+        \item RMSE - Overall magnitude of distance errors
+        \item Maximum error - Largest error among the hole pairs
+        \item Percentage error - Relative error in each distance
+        \item Diagnostic scale factor - Possible systematic calibration or modeling discrepancy
+        \item Diameter comparison - Difference between fitted and CAD hole diameters
+    \end{itemize}
+\end{itemize}
+\hrule
+
+\subsection*{Generating final plots}
+\begin{itemize}
+    \item Original TIFF and ROI - Whether the correct image region was selected
+    \item Cropped image and line cut - Direction along which intensity is sampled
+    \item 1D intensity profile - Agreement between predicted and measured fringes
+    \item 2D FFT - Detected and reconstructed spatial frequencies
+    \item 2D separation vectors - Physical separation and orientation of hole pairs
+    \item Predicted interference image - Pattern produced by the reconstructed mask
+    \item Residual image - Where the theoretical model fails to reproduce the experiment
+    \item Reconstructed mask - Estimated positions and diameters
+    \item CAD mask - Actual reference geometry
+    \item Validation table - Numerical reconstruction errors
+    \item 1D frequency slice - Agreement along a selected direction in frequency space
+    \item 2D spectral comparison - Overall agreement of spatial frequency distributions
+    \item Source spectrum - Wavelengths and weights used for modeling
+    \item Broadband vs monochromatic - Effect of spectral bandwidth on the same reconstructed geometry
+\end{itemize}
+\hrule
+
+\subsection*{Conclusions}
+\begin{itemize}
+    \item Main fn:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{main_fn.png}
+    \end{figure}
+    \item Known inputs: exp image, number of holes, $\lambda$, pulse duration, f, pixel calibration, known delays and GDD, circular aperture model.
+    \item Program estimates: relative hole positions, hole separations, hole orientations, eff dia, relative amp, relative carrier phases, diffraction center, intensity gain and background.
+    \item Limitations:
+    \begin{itemize}
+        \item Not unique - different mask configurations can sometimes produce identical or very similar intensity patterns.
+        \item Number of holes must be known - cannot automatically distinguish between 2/3/4-hole masks.
+        \item Overlapping FFT peaks - square mask has 6 hole pairs but only 4 distinct separation vectors up to sign, making peak identification and reconstruction more challenging.
+        \item Diameters are eff. optical estimates - no- uniform beam illumination can affect the diffraction envelope and therefore the estimated aperture dia.
+        \item Broadband spectrum is assumed - current settings assume a transform-limited Gaussian pulse.
+        \item Only circular apertures are supported - does not reconstruct arbitrary aperture shapes.
+        \item Focal plane accuracy is important - defocus/optical aberrations/incorrect magnification calibration can introduce systematic errors.
+    \end{itemize}
+\end{itemize}
+
+`,
+  },
+  {
+    id: "4",
     title: "",
     content: String.raw``,
   },

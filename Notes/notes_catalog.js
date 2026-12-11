@@ -1052,4 +1052,10 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=2",
     keywords: [],
   },
+  {
+    title: "Algorithm flow : c-10-broadband-withCAD.py",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=3",
+    keywords: [],
+  },
 ];
