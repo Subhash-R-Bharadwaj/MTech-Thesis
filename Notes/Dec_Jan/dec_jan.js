@@ -893,6 +893,68 @@ C] Frozen Matter vs Evolving Matter
   },
   {
     id: "8",
+    title: "Formulae",
+    content: String.raw`\section*{Formulae}
+\begin{itemize}
+    \item Wave number
+    $$k=\frac{2\pi}{\lambda}=\frac{\omega}{c}$$
+    \hrule
+    \item Frequency, ang freq
+    $$\nu=\frac{c}{\lambda}=\frac{1}{T}$$
+    $$\omega=2\pi\nu=\frac{2\pi}{T}=ck$$
+    \hrule
+    \item Wavelength
+    $$\lambda=\frac{c}{\nu}=\frac{2\pi}{k}$$
+    $$\lambda_n=\frac{\lambda_0}{n_{medium}}$$
+    \hrule
+    \item Time period
+    $$T=\frac{1}{\nu}=\frac{2\pi}{\omega}=\frac{\lambda}{c}$$
+    \hrule
+    \item Beam radius
+    $$w(z)=w_0\sqrt{1+\bigg(\frac{z}{z_R}\bigg)^2}$$
+    $w_0$ - beam waist($1/e^2$ radius); $z$ - propagation distance;
+    \hrule
+    \item Rayleigh length
+    $$z_R=\frac{\pi w_0^2}{M^2\lambda}$$
+    \hrule
+    \item Focal spot
+    $$w_0=\frac{M^2\lambda f}{\pi w_L}=\frac{d_0}{2}$$
+    $$r_{Airy}=1.22\frac{
+    \lambda f}{D}$$
+    $w_L$ - input beam radius at lens
+    \hrule
+    \item Diffraction
+    $$\theta\approx\frac{M^2\lambda}{\pi w_0}=\frac{w_0}{z_R}\ \to\ \text{Gaussian Divergence}$$
+    $$asin\theta=m\lambda\ \to\ \text{Single slit minima}$$
+    $$dsin\theta_m=m\lambda\ \to\ \text{Grating}$$
+    $\theta$ - half-angle divergence/diffraction angle; $a$ - slit width; $d$ - grating spacing; $m$ - integer order
+    \hrule
+    \item Intensity
+    $$I=\frac{1}{2}c\varepsilon_0nE_0^2$$
+    $$I_0=\frac{2P}{\pi w_0^2}\ \to\ \text{Gaussian peak}$$
+    $\varepsilon_0$ - vacuum permittivity; $E_0$ - peak electric field; $P$ - optical power
+    \hrule
+    \item Electric field
+    $$E(z,t)=E_0cos(kz-\omega t+\phi)$$
+    $$E_0=\sqrt{\frac{2I}{c\varepsilon_0n}}$$
+    \hrule
+    \item Peak power
+    $$P_{peak}=k\frac{E_p}{\tau_p}\approx\frac{E_p}{\tau_p}$$
+    $E_p$ - pulse energy; $\tau_p$ - FWHM pulse duration; $k$ - shape factor($0.94$ Gaussian, $0.88$ sech$^2$)
+    \hrule
+    \item Average power
+    $$P_{avg}=E_pf_{rep}=\frac{E_p}{T_{rep}}$$
+    $$P_{avg}=P_{peak}(\tau_pf_{rep})$$
+    \hrule
+    \item Beam coherence length
+    $$L_c=c\tau_c\approx\frac{\lambda_0^2}{\Delta\lambda}$$
+    $$L_c\approx c\Delta t\ \to\ \text{Transform limited pulse}$$
+    \hrule
+\end{itemize}
+`,
+  },
+  {
+    id: "9",
     title: "",
     content: String.raw``,
   },
