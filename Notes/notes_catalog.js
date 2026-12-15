@@ -1095,7 +1095,7 @@ const notesCatalog = [
     keywords: [],
   },
   {
-    title: "Formulae",
+    title: "Third Harmonic Generation - THG",
     page: "December - January",
     url: "Dec_Jan/dec_jan.html?id=10",
     keywords: [],
