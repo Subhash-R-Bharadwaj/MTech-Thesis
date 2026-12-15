@@ -1088,4 +1088,16 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=8",
     keywords: [],
   },
+  {
+    title: "Transform-Limited Gaussian Pulse",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=9",
+    keywords: [],
+  },
+  {
+    title: "Formulae",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=10",
+    keywords: [],
+  },
 ];

@@ -955,8 +955,147 @@ C] Frozen Matter vs Evolving Matter
   },
   {
     id: "9",
+    title: "Transform-Limited Gaussian Pulse",
+    content: String.raw`\subsection*{Transform-Limited Gaussian Pulse}
+Cleanest, sharpest, most concentrated flash of light nature allows for a given spread of colors.
+\newline\linebreak
+\textbf{Transform limited?}
+\begin{itemize}
+    \item Every single color in the pulse hits its peak at the exact same instant right at the center of the flash.
+    \item Because every color stacks constructively at that single moment and cancels everywhere outside it - get the shortest possible pulse duration and the highest possible peak intensity that those colors are physically capable of producing. 
+    \item There is zero chirp — the average color from the front edge of the flash to the back edge stays completely steady.
+\end{itemize}
+\textbf{Non-transform limited - Chirped}
+\begin{itemize}
+    \item Same colors and the exact same total energy, but let red arrive early and make blue lag behind(exactly what happens when a pulse passes through a piece of glass). 
+    \item Because the colors no longer pile up on the exact same instant, the flash smears out longer in time and its peak height drops.
+\end{itemize}
+$\therefore$
+\newline
+\textbf{transform/bandwidth/Fourier-limited} means having squeezed all the timing precision out of pulse's color spectrum; cannot make the pulse any shorter unless physically add new colors to widen its spectrum.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{transform_limited.png}
+\end{figure}
+\hrule
+\textbf{Gaussian}
+\begin{itemize}
+    \item Self-similarity : same shape in time and space/color.
+    \item Tightest possible trade-off : absolute mathematical limit.
+    \item Ultra clean trails : no side ripples, smooth tail. 
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{gaussian.png}
+\end{figure}
+\hrule
+\textbf{Why it Matters?}
+\begin{itemize}
+    \item In practice, a transform-limited Gaussian pulse is both a target to tune toward and a fragile state that breaks almost immediately.
+    \item Why lasers naturally approximate it:
+    \begin{itemize}
+        \item Inside a mode-locked laser oscillator, pulse bounces back and forth millions of times through a gain crystal whose amplification peaks smoothly at $\lambda_0$ and falls off smoothly at the edges. 
+        \item Repeated multiplication by that smooth gain curve naturally sculpts the spectrum toward a bell shape.
+    \end{itemize}
+    \item Fragility:
+    \begin{itemize}
+        \item Even if laser compressor hands a textbook 30fs transform-limited Gaussian pulse, simply sending it through a single 5mm glass lens/BS/m of humid lab air introduces dispersion. 
+        \item Blue lags behind red, the pulse stretches, peak intensity falls, and the transform limit is broken. 
+        \item That is why UF setups often pre-chirp a pulse slightly backward(making blue lead red on purpose) so that after passing through vacuum windows or optics, the colors arrive back in transform-limited sync right at the target plane.
+    \end{itemize}
+    \item While measuring a pulse in lab, you always check two things: its spectrum(with a spectrometer) and its duration(with an autocorrelator/FROG/SPIDER). 
+    \item Spectrometer tells the shortest duration that can be theoretically achieved if the pulse were transform-limited. 
+    \item Comparing measured duration against that transform-limited ideal immediately tells how much unwanted chirp is still left in beam.
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "10",
     title: "",
     content: String.raw``,
+  },
+  {
+    id: "11",
+    title: "Third Harmonic Generation - THG",
+    content: String.raw`\subsection*{Third Harmonic Generation - THG}
+Nonlinear optical process in which 3 photons of fundamental freq($\omega_0$) combine to generate 1 photon of $3\omega_0$.
+\newline
+When an intense laser interacts with a material, its electrons oscillate nonlinearly in response to the electric field. The third-order nonlinear polarization generates a component oscillating at \(3\omega_0\).
+$$P^{(3)}=\varepsilon_0\chi^{(3)}E^3$$
+Here, $\chi^{(3)}$ is the third-order nonlinear susceptibility.
+\newline\linebreak
+\textbf{THG as a product of non-collinear interference}
+\newline
+When 2 laser beams of $\omega_0$ intersect at an angle inside a nonlinear medium, they form an interference pattern with alternating high and low intensity fringes. Total electric field is:
+$$E=E_1+E_2$$
+Third-order nonlinear polarization becomes:
+$$P^{(3)}=\varepsilon_0\chi^{(3)}(E_1+E_2)^3$$ 
+Expanding,
+$$P^{(3)}=\varepsilon_0\chi^{(3)}(E_1^3+3E_1^2E_2+3E_1E_2^2+E_2^3)$$
+These terms produce four possible THG channels.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{thg_basic.png}
+\end{figure}
+All 4 channels have the same frequency $3\omega_0$, but different spatial wavevectors. Efficient emission depends on phase matching. 
+\newline
+Essentially, non-collinear interference provides spatial intensity modulation, while the nonlinear material response generates the third harmonic; \textbf{Interference alone cannot generate THG.}
+\newline\linebreak
+\textbf{High Order Difference-Freq Generation - HODFG}
+\newline
+\textbf{Consider 7 photons from beam 1 and 4 from beam 2:}
+\begin{enumerate}
+    \item Physics: 7 photons are absorbed from beam 1 and 4 photons are emitted into beam 2, rather than all 11 being absorbed.
+    \item Energy conservation: Output is still THG.
+    $$7\hbar\omega_0-4\hbar\omega_0=3\hbar\omega_0$$
+    \item Nonlinear Susceptibility: Total 11 photons are involved. \textbf{Represents THG by $\chi^{(11)}$ process.}
+    $$P_{3\omega}^{(11)}\propto\varepsilon_0\chi^{(11)}E_1^7(E_2^*)^4$$
+    \item Momentum conservation: Under phase-matched conditions, these channels can produce the same wavelength but propagate in different directions in a non-collinear arrangement.
+    $$\vec{k}_{3\omega_0}=7\vec{k}_1-4\vec{k}_2$$
+    \item Harmonic order describes the generated freq, whereas nonlinear susceptibility order describes the order of light matter interaction; need not be equal.
+\end{enumerate}
+\linebreak
+\textbf{Orders?}
+\begin{itemize}
+    \item $\chi^{(11)}$ represents 11th order nonlinear process contributing to the third harmonic, not the 11th harmonic.
+    \item Harmonic order: Determines the generated frequency($3\omega_0$).
+    \item Nonlinear order: Determines the number of fundamental field interactions(11).
+    \item Diffraction order: Determines the spatial emission direction in non-collinear geometry.
+    \item All these THG processes generate the same wavelength, so a wavelength spectrum alone cannot distinguish them.
+    \item Identifying orders: Use an angle resolved harmonic spectrum. Different photon interaction channels have different resultant wavevectors.
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{@{} c c c @{}}
+            \toprule
+            \textbf{Nonlinear order} & \textbf{Photon interaction} & \textbf{Wavevector} \\
+            \midrule
+            $\chi^{(3)}$ & $3 - 0$ & $3\vec{k}_1$ \\
+            $\chi^{(5)}$ & $4 - 1$ & $4\vec{k}_1 - \vec{k}_2$ \\
+            $\chi^{(7)}$ & $5 - 2$ & $5\vec{k}_1 - 2\vec{k}_2$ \\
+            $\chi^{(9)}$ & $6 - 3$ & $6\vec{k}_1 - 3\vec{k}_2$ \\
+            $\chi^{(11)}$ & $7 - 4$ & $7\vec{k}_1 - 4\vec{k}_2$ \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{thg_orders.png}
+    \end{figure}
+\end{itemize}
+\linebreak
+\textbf{Even order THG?}
+\begin{itemize}
+    \item It's not about adding two even numbers, but about the parity of the total number of photon interactions.
+    \item If a = absorbed photons, b = emitted fundamental photons, for THG
+    $$\text{Energy conservation}\ \to\ a-b=3$$
+    $$\text{Nonlinear order}\ \to\ n=a+b$$
+    $$\therefore\ n=2b+3\ \to\ \text{2b is always even, n is always odd.}$$
+    \item Thus, only $\chi^{(3)},\chi^{(5)},\chi^{(7)},\chi^{(9)},\chi^{(11)},\ldots$ contribute to THG through direct mixing of a single fundamental frequency.
+    \item All even order nonlinear susceptibilities cannot directly generate THG from a single fundamental frequency.
+    \item But they can contribute through cascaded freq mixing - requires additional freq components and suitable nonlinear interactions
+\end{itemize}
+`,
   },
 ];
 
