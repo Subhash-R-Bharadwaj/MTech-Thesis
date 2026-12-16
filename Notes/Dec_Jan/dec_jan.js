@@ -1095,7 +1095,37 @@ Essentially, non-collinear interference provides spatial intensity modulation, w
     \item All even order nonlinear susceptibilities cannot directly generate THG from a single fundamental frequency.
     \item But they can contribute through cascaded freq mixing - requires additional freq components and suitable nonlinear interactions
 \end{itemize}
+\linebreak
+\textbf{Diffraction Orders vs Harmonic Orders?}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{diff_orders.png}
+\end{figure}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{} c c c c @{}}
+        \toprule
+        \textbf{Spatial order} & \textbf{Beam 1 side} & \textbf{Beam 2 side} & \textbf{Minimum nonlinear order} \\
+        \midrule
+        1st & $2k_1 + k_2$ & $k_1 + 2k_2$ & $\chi^{(3)}$ \\
+        2nd & $3k_1$ & $3k_2$ & $\chi^{(3)}$ \\
+        3rd & $4k_1 - k_2$ & $4k_2 - k_1$ & $\chi^{(5)}$ \\
+        4th & $5k_1 - 2k_2$ & $5k_2 - 2k_1$ & $\chi^{(7)}$ \\
+        5th & $6k_1 - 3k_2$ & $6k_2 - 3k_1$ & $\chi^{(9)}$ \\
+        6th & $7k_1 - 4k_2$ & $7k_2 - 4k_1$ & $\chi^{(11)}$ \\
+        7th & $8k_1 - 5k_2$ & $8k_2 - 5k_1$ & $\chi^{(13)}$ \\
+        8th & $9k_1 - 6k_2$ & $9k_2 - 6k_1$ & $\chi^{(15)}$ \\
+        9th & $10k_1 - 7k_2$ & $10k_2 - 7k_1$ & $\chi^{(17)}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\hrule
 `,
+  },
+  {
+    id: "12",
+    title: "",
+    content: String.raw``,
   },
 ];
 
