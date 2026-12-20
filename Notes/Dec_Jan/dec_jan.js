@@ -1119,6 +1119,339 @@ Essentially, non-collinear interference provides spatial intensity modulation, w
   },
   {
     id: "11",
+    title: "Pulse Physics",
+    content: String.raw`\subsection*{Pulse Physics}
+\textbf{Long vs Short Pulse}
+\begin{itemize}
+    \item Laser pulse is a finite packet of EM energy; Duration determines how quickly that energy is delivered to a target.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{long-short.png}
+    \end{figure}
+    \item Pulse duration: ns-ms(LONG); fs-ps(SHORT)
+    \item Peak power(same E): lower(LONG); higher(SHORT)
+    \item Minimum spectral bandwidth: narrower(LONG); broader(SHORT)
+    \item Temporal resolution: lower(LONG); higher(SHORT)
+    \item Thermal effects: generally greater(LONG); generally more localized(SHORT)
+    \item Nonlinear effects: less prominent(LONG); more prominent(SHORT)
+\end{itemize}
+\hrule
+\textbf{Pulse Modulation?}
+\begin{itemize}
+    \item Amplitude modulation - changes intensity or pulse energy; achieved using AOMs, EOMs or pump modulation.
+    \item Pulse duration modulation - stretched/compresses pulse using gratings, prism, dispersive optics.
+    \item Freq modulation(Chirping) - changes instantaneous freq across pulse duration; different freq arrive at different times.
+    \item Temporal pulse shaping - produces double pulses, pulse trains, customized pulse envelopes using spectral amp and phase control.
+    \item Controllable parameters: 
+    \begin{itemize}
+        \item Phase - controls interference and coherent interactions.
+        \item Polarization - controls how electric field drives electrons.
+        \item Rep rate - controls number of pulses delivered per second.
+        \item Spatial modulation - controls beam profiles and spatial intensity distribution.
+    \end{itemize}
+\end{itemize}
+\hrule
+\textbf{Effect on Laser-Matter Interactions}
+\begin{itemize}
+    \item Long pulses - heating, melting, vaporization, thermal diffusion, plasma expansion during irradiation.
+    \item Short pulses - rapid electron excitation, multiphoton ionization, tunnel ionization, strong electric fields, localized energy deposition.
+\end{itemize}
+\hrule
+\textbf{Impact on Nonlinear and Plasma Physics}
+\newline
+Effect of reducing pulse duration at fixed energy and spot size:
+\begin{itemize}
+    \item SHG - higher conversion.
+    \item THG - stronger third order nonlinear response.
+    \item HHG - greater access to strong field regimes.
+    \item Multiphoton ionization - increases.
+    \item Self-focusing - more prominent.
+    \item Plasma formation - faster ionization.
+    \item Spectral broadening - stronger.
+    \item LWFA - access to resonant plasma excitation with suitable pulse durations.
+\end{itemize}
+\hrule
+\textbf{Impact on Non-collinear Interference}
+\newline
+Pulse duration affects:
+\begin{itemize}
+    \item Temporal overlap - how long interference exists.
+    \item Spatial overlap - region in which both pulse envelopes overlap.
+    \item Fringe visibility - sensitive to relative delay, chirp, coherence.
+    \item Plasma grating formation - how rapidly interference pattern produces spatial grating.
+    \item Grating evolution - how much plasma expands during the interaction.
+    \item HHG - dependent on local peak intensity and plasma condition.
+    \item Pre-pulse - creates and controls initial plasma conditions.
+    \item Time delay - allows plasma density to evolve.
+    \item Ultrashort main pulse - interacts with modified plasma to drive harmonics.
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "12",
+    title: "Phase",
+    content: String.raw`\subsection*{Phase}
+Phase describes where a wave is within its oscillation cycle.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{phase.png}
+\end{figure}
+All 3 waves have same $\lambda$, freq, amplitude and avg. intensity. Only difference is phase.
+\newline
+For 1030nm, one oscillation takes 3.44fs. Phase difference of $\pi$ corresponds to half an optical cycle - approx 1.72fs at that $\lambda$.
+\newline\linebreak
+\hrule
+\textbf{UF Pulses}
+\newline
+Consists of oscillating E within pulse envelope.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{uf_phase.png}
+\end{figure}
+\begin{itemize}
+    \item Electric field - rapid oscillation
+    \item Amp envelope - strength of electric field oscillation
+    \item Intensity envelope - how optical intensity is distributed in time
+\end{itemize}
+\hrule
+\textbf{Temporal Phase}
+\begin{itemize}
+    \item Describes how phase changes as a fn of time within a pulse, relative to refernce carrier freq.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{temp_phase1.png}
+    \end{figure}
+    \item With electric field convention, 
+    $$\omega_{inst}(t)=\omega_0+\frac{d\psi(t)}{dt}$$
+    \item Slope of temporal phase gives deviation of inst freq from central freq.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{temp_phase2.png}
+    \end{figure}
+    \item \textbf{Constant} - no additional freq variation.
+    \item \textbf{Linear} - constant freq offset from reference.
+    \item \textbf{Quadratic} - linear chirp; freq changes with time.
+    \item \textbf{Cubic, complex} - nonlinear freq variation.
+    \item Parabolic phase curve does not mean the pulse intensity is parabolic; means that the inst freq changes approx linearly with time. 
+\end{itemize}
+\hrule
+\textbf{Spectral Phase}
+\begin{itemize}
+    \item Look at same pulse in freq domain - UF pulse is not monochromatic; has many freq around central freq.
+    \item Each freq component has amp(how much is present) and phase(relative oscillation of that component).
+    \item \textbf{Spectral intensity} - how much light is present at each freq.
+    \item \textbf{Spectral phase} - how each freq are arranged in phase relative to each other.
+    \item When freq components add coherently, they can concentrate their energy into a short pulse. 
+    \item When phases are distorted, energy can become distributed over a longer time or several sub-pulses.
+    \item Types of spectral phase:
+    \begin{itemize}
+        \item \textbf{Constant} - changes carrier phase without changing intensity envelope.
+        \item \textbf{Linear} - shifts entire pulse in time.
+        \item \textbf{Quadratic} - introduces GDD, chirping and pulse broadening.
+        \item \textbf{Cubic} - introduces TOD creating asymmetric pulses and temporal ringing.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{spectral_types.png}
+        \end{figure}
+    \end{itemize}
+    \item Slope of spectral phase is associated with group delay(relative arrival time of a narrow band of freq).
+    \item Curvature determines GDD(how that arrival time changes across the spectrum).
+\end{itemize}
+\hrule
+\textbf{Spectral Phase and Pulse Envelope}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{spectral.png}
+\end{figure}
+Spectrometer alone cannot distinguish these 2 pulses. It only measures spectral intensity, not spectral phase. Need FROG or another phase sensitive characterization technique.
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Modification} & \textbf{Temporal intensity} & \textbf{Spectral intensity} & \textbf{Phase} \\
+        \midrule
+        Change carrier phase by a constant & Unchanged & Unchanged & Constant offset \\
+        \addlinespace
+        Introduce a time delay & Shifted & Unchanged & Linear spectral phase added \\
+        \addlinespace
+        Introduce ideal GDD & Broadened for an initially transform-limited pulse & Unchanged & Quadratic spectral phase added \\
+        \addlinespace
+        Reduce the bandwidth of a transform-limited Gaussian pulse & Broadened & Narrower & Need not change spectral phase \\
+        \addlinespace
+        Apply temporal phase modulation & Unchanged at modulation plane & Can change & Temporal phase modified \\
+        \addlinespace
+        Apply spectral amplitude modulation & Can change & Changed & Need not change spectral phase \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+`,
+  },
+  {
+    id: "13",
+    title: "FROG Plots Representation",
+    content: String.raw`\subsection*{FROG plots representation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\linewidth]{frog5.png}\hfill
+    \includegraphics[width=0.48\linewidth]{frog100.jpeg}
+\end{figure}
+\textbf{Measured THG}
+\begin{itemize}
+    \item Actual experimental measurement obtained by recording THG at different delays b/w 2 pulses.
+    \item X: relative delay b/w pulses(fs); Y: generated THG $\lambda$(nm); Color: normalized THG intensity.
+    \begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l X X @{}}
+        \toprule
+        \textbf{Observation} & \textbf{5\% energy} & \textbf{100\% energy} \\
+        \midrule
+        Peak $\lambda$ & $\sim$346.5nm & $\sim$348nm \\
+        Spectral spread & Narrow & Broad \\
+        Temporal overlap region & Compact & Extended \\
+        Trace shape & Approximately elliptical & Irregular, branched \\
+        Spectral features & Single dominant feature & Multiple features \\
+        \bottomrule
+        \end{tabularx}
+    \end{table}
+    \item Interpretation:
+    \begin{itemize}
+        \item 5\% - simpler nonlinear behavior; THG is concentrated near 0 delay; limited variation of $\lambda$
+        \item 100\% - complex nonlinear behavior; THG extends over large delay; different $\lambda$ becomes dominant at different delays.
+        \item Explanations include \textbf{SPM, cross-phase modulation(XPM), multiple emission contributions or plasma effects depending on medium}.
+    \end{itemize}
+\end{itemize}
+\hrule
+\textbf{Retrieved TFG}
+\begin{itemize}
+    \item Numerically reconstructed THG spectrum - algorithm estimates fundamental electric field and uses it to simulate THG at every delay; ideally must resemble measured.
+    \begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l X X @{}}
+        \toprule
+        \textbf{Observation} & \textbf{5\% energy} & \textbf{100\% energy} \\
+        \midrule
+        Main peak reproduced & Yes & Partially \\
+        Overall shape reproduced & Reasonably & Poorly \\
+        Fine spectral structures & Partially & Largely missing \\
+        Reconstruction quality & Better & Worse \\
+        \bottomrule
+    \end{tabularx}
+    \end{table}
+    \item At 100\% algorithm struggles to reproduce inclined branches and complex spatial structures.
+\end{itemize}
+\hrule
+\textbf{Residual}
+\begin{itemize}
+    \item Difference b/w measured and retrieved.
+    \item Red - underestimates intensity; Blue - overestimates intensity; White - close estimation.
+\end{itemize}
+\hrule
+\textbf{Temporal Intensity}
+\begin{itemize}
+    \item Represents how reconstructed fundamental intensity is distributed in time.
+    \item X: time within pulse; Y: normalized intensity.
+    \begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l X X @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{5\% energy} & \textbf{100\% energy} \\
+        \midrule
+        Pulse duration & 110.4 fs & 151.5 fs \\
+        Pulse shape & Approximately Gaussian & Highly asymmetric \\
+        Secondary peaks & Negligible & Multiple \\
+        Temporal pedestal & Small & Significant \\
+        \bottomrule
+    \end{tabularx}
+    \end{table}
+    \item Interpretation:
+    \begin{itemize}
+        \item 5\% - single dominant pulse; smooth intensity distribution; energy is concentrated around main pulse.
+        \item 100\% - dominant pulse followed by secondary peak of approx 55\% intensity; additional structures around +300fs and +900fs; energy distributed over longer temporal window.
+        \item 
+    \end{itemize}
+\end{itemize}
+\hrule
+\textbf{Temporal Phase}
+\begin{itemize}
+    \item Explains how phase of electric field evolves within reconstructed fundamental.
+    \item Phase slope - inst freq offset; phase curvature - chirp rate.
+    \begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l X X @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{5\% energy} & \textbf{100\% energy} \\
+        \midrule
+        Phase variation & Small & Large \\
+        Phase curvature & Weak near peak & Pronounced \\
+        Retrieved chirp & Relatively weak & Substantial \\
+        Frequency evolution & Less pronounced & More pronounced \\
+        \bottomrule
+    \end{tabularx}
+    \end{table}
+    \item Interpretation:
+    \begin{itemize}
+        \item 5\% - nearly flat around main peak; greater variations near pulse edges; weaker chirp around central portion of retrieved pulse.
+        \item 100\% - u shaped curve; leading edge has -ve phase slope; central region has approx 0 slope; trailing edge has +ve slope; corresponds to increasing inst freq.
+    \end{itemize}
+\end{itemize}
+\hrule
+\textbf{Spectral Phase}
+\begin{itemize}
+    \item Explains how phase varies across the different $\lambda$ components of the fundamental.
+    \item \textbf{Determines how freq components combine to form temporal pulse.}
+    \item Spectral phase slope vs ang freq $\to$ group delay, accounting sign convention.
+    \item Spectral phase curvature $\to$ GDD
+    \item Higher order curvature $\to$ higher order dispersion.
+    \begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l X X @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{5\% energy} & \textbf{100\% energy} \\
+        \midrule
+        Phase excursion & $\sim$0.73 rad & $\sim$11.9 rad \\
+        Phase shape & Weakly varying & Strongly asymmetric \\
+        Dispersion signature & Less pronounced & More pronounced \\
+        Potential higher-order effects & Possible & Possible \\
+        \bottomrule
+    \end{tabularx}
+    \end{table} 
+    \item Interpretation:
+    \begin{itemize}
+        \item 5\% - small overall phase variation; some irregular curvature; limited spectral phase distortion.
+        \item 100\% - asymmetric curvature; variation across spectrum; considerable spectral phase distortion.
+    \end{itemize}
+    \item To determine GDD and TOD, phase must be converted to ang freq axis with constant and linear phase contributions appropriately removed before fitting.
+\end{itemize}
+\hrule
+\textbf{Fundamental Spectra}
+\begin{itemize}
+    \item Compares measured and retrieved spectra.
+    \begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l X X @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{5\% energy} & \textbf{100\% energy} \\
+        \midrule
+        Approximate measured spectral FWHM & 9 nm & 18 nm \\
+        Dominant wavelength & $\sim$1035 nm & $\sim$1032 nm \\
+        Spectral structure & Relatively simple & Complex \\
+        Spectral mismatch & 33.18\% & 41.78\% \\
+        \bottomrule
+    \end{tabularx}
+    \end{table}
+    \item Interpretation:
+    \begin{itemize}
+        \item 5\% - peak at 1035nm; narrow spectral distribution; reproduces central region well; overestimates longer $\lambda$ components beyond approx 1040nm.
+        \item 100\% - peak at 1032nm; broader measured spectrum; multiple spectral peaks and dips; significantly overestimates intenisty beyong approx 1047nm.
+        \item Fundamental broadens at higher enrgy - could be SPM.
+    \end{itemize}
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "14",
     title: "",
     content: String.raw``,
   },

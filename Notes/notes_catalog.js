@@ -1100,4 +1100,22 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=10",
     keywords: [],
   },
+  {
+    title: "Pulse Physics",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=11",
+    keywords: [],
+  },
+  {
+    title: "Phase",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=12",
+    keywords: [],
+  },
+  {
+    title: "FROG Plots Representation",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=13",
+    keywords: [],
+  },
 ];
