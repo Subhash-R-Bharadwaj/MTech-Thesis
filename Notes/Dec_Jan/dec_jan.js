@@ -1452,6 +1452,102 @@ Spectrometer alone cannot distinguish these 2 pulses. It only measures spectral 
   },
   {
     id: "14",
+    title: "Supercontiuum",
+    content: String.raw`\subsection*{Supercontinuum}
+Nonlinear optical process in which intense laser pulse propagating through a medium undergoes extreme spectral broadening, producing broad, nearly continuous spectrum of wavelengths.
+\newline
+Major mechanisms involved are - 
+\begin{itemize}
+    \item SPM - generated new freq components through intensity dependent refractive index.
+    \item Four Wave Mixing - generates new freq through nonlinear freq mixing.
+    \item Soliton Fusion - breaks higher order solitons into fundamental solution.
+    \item Raman Scattering - shifts spectral components towards longer $\lambda$.
+    \item eg: UF 1030nm pulse can generate supercontinuum extending across visible and IR regions.
+\end{itemize}
+Unlike harmonic generation which predominantly produces discrete frew multiples, supercontinuum generation produces broadband, continuous spectral components.
+\newline
+\hrule
+\textbf{Physics}
+\begin{itemize}
+    \item When an intense UF pulse propagates through a nonlinear medium, the refractive index becomes dependent on the instantaneous laser intensity.
+    $$n(t)=n_0+n_2I(t)$$
+    \item Since intensity varies across the pulse envelope, different temporal portions of the pulse experience different refractive indices and acquire different phase shifts.
+    \item UF pulses possess extremely high peak intensities, which introduce several nonlinear effects simultaneously:
+    \begin{itemize}
+        \item SPM - produces new freq.
+        \item Self focusing - increases local intensity and enhances nonlinear effects.
+        \item Four wave mixing - redistributes energy into newer freq components.
+        \item Self steepening - produces asymmetric spectral broadening.
+        \item Plasma generation - can contribute to blue shifting.
+    \end{itemize}
+\end{itemize}
+\hrule
+\textbf{Identification}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{supercontinuum.png}
+\end{figure}
+\begin{itemize}
+    \item Visually - broadband white light or multicolored emission.
+    \item Spectrometer - broad, continuous $\lambda$ distribution instead of isolated peaks.
+    \item Intensity dependence - spectral broadening generally increases with incident intensity.
+\end{itemize}
+`,
+  },
+  {
+    id: "15",
+    title: "Trigger",
+    content: String.raw`\subsection*{Trigger}
+Normally camera captures images continuously at predefined frame rate.
+\newline
+In \textbf{Ext trigger} mode, camera waits for electrical signal before initiating image acquisition - allows camera to sync with arrival of very short event, eg: laser pulse.
+\newline\linebreak
+\textbf{A. Using laser's sync output}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{trigger1.png}
+\end{figure}
+\begin{itemize}
+    \item Lasers provide synchronization output indicating timing of optical pulses.
+    \item Laser provides signal $\to$ signal goes to camera's hardware trigger input, directly or via electronics $\to$ camera begines exposure after internal trigger latency.
+    \item Sync signal must occur sufficiently early for camera to capture intended laser spot.
+\end{itemize}
+\hrule
+\textbf{B. Using a PD}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{trigger2.png}
+\end{figure}
+\begin{itemize}
+    \item Pulse is detected and converted to electrical trigger.
+    \item Attenuated light from laser pulse is sent toward a fast PD $\to$ incident photons generate photocurrent $\to$ detector electronics converts current to voltage signal $\to$ comparator/pulse conditioner produces clean digital trigger $\to$ trigger signal goes to camera.
+\end{itemize}
+\hrule
+\textbf{C. Using common delay generator}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{trigger3.png}
+\end{figure}
+\hrule
+\textbf{Timing}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{timing.png}
+\end{figure}
+\begin{itemize}
+    \item Trigger latency - time b/w electrical trigger and exposure start.
+    \item Exposure time - duration for which camera sensor collects photons.
+    \item Trigger delay - additional programmed delay.
+    \item Jitter - shot-to-shot variation in timing.
+    \item Readout time - time required to transfer sensor data.
+    \item Trigger pulse width - duration of electrical trigger signal.
+    \item Trigger latency and jitter depend on the camera electronics, sensor and operating mode.
+\end{itemize}
+\hrule
+`,
+  },
+  {
+    id: "16",
     title: "",
     content: String.raw``,
   },

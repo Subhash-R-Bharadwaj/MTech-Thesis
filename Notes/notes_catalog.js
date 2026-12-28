@@ -1118,4 +1118,16 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=13",
     keywords: [],
   },
+  {
+    title: "Supercontinuum",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=14",
+    keywords: [],
+  },
+  {
+    title: "Trigger",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=15",
+    keywords: [],
+  },
 ];
