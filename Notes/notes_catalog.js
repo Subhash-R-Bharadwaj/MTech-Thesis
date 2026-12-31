@@ -1130,4 +1130,10 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=15",
     keywords: [],
   },
+  {
+    title: "Intensity Regimes",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=16",
+    keywords: [],
+  },
 ];

@@ -1548,6 +1548,68 @@ In \textbf{Ext trigger} mode, camera waits for electrical signal before initiati
   },
   {
     id: "16",
+    title: "Intensity Regimes",
+    content: String.raw`\subsection*{Regimes}
+Regimes are determined primarily by local peak laser intensity. Progression:
+\newline
+Linear(intensity dependent material response) $\to$ Kerr(3rd order nonlinear response) $\to$ Strongly nonlinear(significant spectral and spatial modulation) $\to$ Plasma(ionization and free electron response).
+\newline
+\textbf{Regimes overlap.} No universal, sharp boundaries.
+\hrule
+\textbf{Physics}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{Linear} & \textbf{Kerr} & \textbf{Strongly nonlinear} & \textbf{Plasma} \\
+        \midrule
+        Dominant response & $\chi^{(1)}$ & $\chi^{(3)}$ & Strong accumulated nonlinearity and possibly higher-order responses & Free electrons \\
+        \addlinespace
+        Refractive index & $n_0$ & $n_0 + n_2 I$ & More complex intensity dependence & Kerr + plasma contribution \\
+        \addlinespace
+        Ionization & Negligible & Negligible & May begin & Significant \\
+        \addlinespace
+        Observable effects & Interference, diffraction & Kerr grating, weak THG, nonlinear phase & Higher-order mixing, strong THG, supercontinuum & Plasma grating, absorption, defocusing \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\hrule
+\textbf{Intensity, pulse energy calculation}
+\newline
+For Pharos(1030nm, 175fs, 1kHz), Gaussian beam:
+$$P_{peak}=\frac{0.939\ E_{pulse}}{\tau}$$
+$$I_{peak}=\frac{2P_{peak}}{\pi w_0^2}; \ w_0\to\text{beam waist}$$
+$$\text{eg:}\ 100\mu J, 20\mu m\ \to\ P_{peak}=537MW, I_{peak}=8.5\times10^{13}W/cm^2$$
+\hrule
+\textbf{Identification}
+\begin{enumerate}
+    \item Linear $\to$ Kerr:
+    \begin{itemize}
+        \item Use accumulated nonlinear phase or B-integral.
+        $$B=\frac{2\pi}{\lambda}n_2IL$$
+        \item B << 1 - nonlinear phase effects are small.
+        \item B ~ 0.1 - nonlinear phase effects may become experimentally noticable.
+        \item B $\gtrsim$ 1 - significant nonlinear phase accumulation.
+    \end{itemize}
+    \item Kerr $\to$ Strongly nonlinear:
+    \begin{itemize}
+        \item Look for significant spectral broadening, self-focusing, stronger harmonics, higher angular degrees in nonlinear wave mixing, supercontinuum generation.
+        $$P_{cr}=\frac{0.15\lambda^2}{n_0n_2}$$
+        \item If P$_{peak}$ > P$_{cr}$, Kerr self-focusing becomes possible depending on propagation distance.
+    \end{itemize}
+    \item Strongly nonlinear $\to$ Plasma:
+    \begin{itemize}
+        \item At sufficiently high intensity, multiphoton or tunnelling ionization generates free electrons. Avalanche ionization can contribute further.
+        \item Refractive index can then be approximated by:
+        $$n\approx n_0+n_2I-\frac{\text{n}_e}{2n_0\text{n}_c};\ \text{n}_e:\text{electron density},\  \text{n}_c:\text{critical density}$$
+        \item Plasma contribution competes with the positive Kerr contribution.
+    \end{itemize}
+\end{enumerate}
+\hrule
+`,
+  },
+  {
+    id: "17",
     title: "",
     content: String.raw``,
   },

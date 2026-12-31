@@ -598,6 +598,41 @@ $$n(I)\ =\ n_0\ +\ n_2I$$
     \item Optical(AC) Kerr Effect: Electric field belongs to intense optical beam. High intensity alters the medium's response making n intensity dependent.
     $$\Delta n\propto I$$
 \end{enumerate}
+Intense electric field modifies the material's electronic polarization, producing intensity dependent n. Responsible for self focusing, SPM.
+\newline\linebreak
+\textbf{Kerr Regime}
+\newline
+Interaction regime in which the intensity dependent Kerr response dominates the nonlinear behavior of the medium, rather than effects such as ionization, plasma formation or thermal heating.
+\newline
+Dominant nonlinear response is generally described by $\chi^{(3)}$.
+\newline\linebreak
+\textbf{Kerr Grating}
+\begin{itemize}
+    \item When 2 intense laser beams interfere non-collinearly inside a Kerr medium, their interference pattern produces a periodic spatial modulation of the refractive index.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{kerr_grating.png}
+    \end{figure}
+    \item Bright fringes - greater n change; Dark fringes - smaller n change.
+    \item Resulting periodic n structure behaves like transient diffraction grating.
+\end{itemize}
+\hrule
+\textbf{Kerr vs Plasma Grating}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\linewidth}{@{} l X X @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{Kerr grating} & \textbf{Plasma grating} \\
+        \midrule
+        Physical origin & Nonlinear polarization & Periodic free electron density \\
+        Mechanism & Optical Kerr effect & Laser induced ionization \\
+        Refractive index change & Usually positive for positive $n_2$ & Negative plasma contribution \\
+        Response & Typically UF electronic response & Ionization and subsequent plasma dynamics \\
+        Lifetime & Primarily during pulse overlap for electronic Kerr response & Can persist after the pulse \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\hrule
 \textbf{Effects in LPI}
 \newline
 \textbf{Spatial domain - Kerr lens self-focusing}
