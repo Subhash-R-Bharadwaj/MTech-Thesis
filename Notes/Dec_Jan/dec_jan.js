@@ -949,6 +949,9 @@ C] Frozen Matter vs Evolving Matter
     \item Beam coherence length
     $$L_c=c\tau_c\approx\frac{\lambda_0^2}{\Delta\lambda}$$
     $$L_c\approx c\Delta t\ \to\ \text{Transform limited pulse}$$
+    \item Optical Path Length(OPL)
+    $$OPL=nL;\ L\to\text{Propagation distance}$$
+    $$OPL=n_2IL;\ \to\text{Kerr effect, nonlinear regime}$$
     \hrule
 \end{itemize}
 `,
@@ -1610,6 +1613,70 @@ $$\text{eg:}\ 100\mu J, 20\mu m\ \to\ P_{peak}=537MW, I_{peak}=8.5\times10^{13}W
   },
   {
     id: "17",
+    title: "Power Scaling",
+    content: String.raw`\subsection*{Power Scaling}
+Fundamental EM relationships - 
+$$E(z,t)=E_0cos(kz-\omega_ot-\phi)$$
+\begin{itemize}
+    \item Freq: $\nu=\frac{c}{\lambda_0}$
+    \item Angular freq: $\omega=2\pi\nu$
+    \item Wavevector magnitude: $k=\frac{2\pi n}{\lambda_0}$
+    \item Magnetic field: $B_0=\frac{nE_0}{c}$
+    \item Photon energy: $E_{ph}=\frac{hc}{\lambda_0}=h\nu$
+    \item Phase velocity: $v_{ph}=\frac{c}{n}$
+    \item Group velocity: $v_{grp}=\frac{d\omega}{dk}$
+\end{itemize}
+\hrule
+\textbf{Electric Field, Intensity, Power, Energy}
+$$I=\frac{1}{2}n\varepsilon_0cE_0^2\ \to\ \therefore I\propto E_0^2$$
+$$\text{Power}\ \to\ P=\frac{dE_{pulse}}{dt}$$
+$$\text{Intensity}\ \to\ I=P/A$$
+$$\text{Pulse energy}\ \to\ E_p=\int P(t)dt$$
+$$\text{Fluence}\ \to\ F=\int I(t)dt$$
+$$\text{Photon number}\ \to\ N=\frac{E_p\lambda_0}{hc}$$
+\hrule
+\textbf{UF Laser Power Scaling}
+\newline
+For Gaussian and temporal profiles:
+$$P_{avg}=E_pf_{rep};\ \ P_{peak}=\frac{0.939E_p}{\tau}$$
+$$I_{peak}=\frac{1.879E_p}{\pi w_0^2\tau}$$
+Intensity scaling:
+$$I\propto U;\ I\propto 1/\tau;\ I\propto 1/w_0^2;\ I\propto 1/f_{rep}$$
+\hrule
+\textbf{Wavelength Scaling}
+\newline
+For a diffraction limited Gaussian beam:
+$$w_0\approx\frac{\lambda_0f}{\pi w_{in}}$$
+$$z_R=\frac{\pi nw_0^2}{\lambda_0}$$
+\begin{itemize}
+    \item Freq: $$\nu\propto \lambda_0^{-1}$$
+    \item Photon energy: $$E_{ph}\propto \lambda_0^{-1}$$
+    \item Focused beam waist: $$w_0 \propto \lambda_0$$
+    \item Focused intensity: $$I\propto \lambda_0^{-2}$$
+    \item Rayleigh range: $$z_R\propto \lambda_0^{-1}$$
+    \item Diffraction angle: $$\theta\propto \lambda_0$$
+    \item Critical self-focusing power: $$P_{cr}\propto \frac{\lambda_0^2}{nn_2}$$
+\end{itemize}
+\hrule
+\textbf{Phase Scaling}
+\newline
+Propagation phase accumulated over distance L is:
+$$\phi=kL=\frac{2\pi nL}{\lambda_0};\ nL=OPL$$
+Phase dependence: 
+\begin{itemize}
+    \item Propagation: $\phi\propto L$
+    \item Refractive index: $\phi\propto n$
+    \item Wavelength: $\phi\propto 1/\lambda_0$, fixed index.
+    \item Optical path difference: $\Delta\phi\propto 2\pi\Delta OPL/\lambda_0$
+    \item Time delay magnitude: $|\Delta\phi|\propto\omega|\Delta t|$
+\end{itemize}
+For Kerr medium: $\Delta\phi_{NL}=\frac{2\pi}{\lambda_0}n_2IL$
+\newline
+\hrule
+`,
+  },
+  {
+    id: "18",
     title: "",
     content: String.raw``,
   },

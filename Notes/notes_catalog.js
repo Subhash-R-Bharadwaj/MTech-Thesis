@@ -1136,4 +1136,10 @@ const notesCatalog = [
     url: "Dec_Jan/dec_jan.html?id=16",
     keywords: [],
   },
+  {
+    title: "Power Scaling",
+    page: "December - January",
+    url: "Dec_Jan/dec_jan.html?id=17",
+    keywords: [],
+  },
 ];
