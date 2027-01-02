@@ -1,5 +1,12 @@
 const timelineEvents = [
   {
+    id: 56,
+    date: "14/12/2026 - present",
+    title: "Transient Grating",
+    content:
+      "THG Detection, Spectrogram, Pump-probe Shadowgraphy, Pump-probe Self Diffraction Analysis",
+  },
+  {
     id: 55,
     date: "07/12/2026-11/12/2026",
     title: "Studying and Algorithm Optimization",

@@ -34,8 +34,100 @@ const eventDictionary = {
   },
   phase2: {
     date: "Phase 2",
-    title: "Integrate with Astrella & Analyze Fringes",
-    content: String.raw``,
+    title: "Liquid Sheet Transient Grating, Plasma Grating Analysis",
+    content: String.raw`\begin{enumerate}
+      \item 14/12/2026 - +1 THG order and spectrogram at different energies.
+      \begin{itemize}
+        \item run 1 time scan : wp250°, 3%, 25dB, 1000us : 53uJ.
+        \item run 1 time scan : wp264°, 100%, 25dB, 31750us : 1.28mJ.
+        \item run 1 time scan : wp240°, 3%, 25dB, 5773us : 32uJ.
+        \item time scan parameters: stage calibration: 4.2mm=1mm; sweep range: 1mm(-0.5to0.5); feed rate: 2mm/s; camera fps: 14.
+        \item spectrometer parameters: delay: 60ms; integration time: 10ms; fps: 16.
+      \end{itemize}
+      \item 15/12/2026 - Focal spot analysis, Interference fringes with delay.
+      \begin{itemize}
+        \item only delay beam scan.
+        \item focal spot scan with and without 5cm expansion lens.
+        \item interference fringes time scan for 5 and 16 fps.
+        \item USAF calibration for focal spot and fringe spacing analysis.
+        \item same delay scan parameters as 14/12/2026.
+      \end{itemize}
+      \item 16/12/2026 - THG individual order images at different energies.
+      \begin{itemize}
+        \item -5,-3,-1,+1,+3,+5 for wp250°, 3% - 53uJ.
+        \item -7,-5,-3,-1,+1,+3,+5,+7,+9 for wp250°, 3% - 53uJ.
+        \item -11,-9,-7,-5,-3,-1,+1,+3,+5,+7,+9,+11 for wp264°, 5% - 917uJ.
+        \item background images.
+      \end{itemize}
+      \item 17/12/2026 - ND calibaration and THG individual orders at different energies.
+      \begin{itemize}
+        \item ND calibration for +1 THG order for 264°, 5% - 917uJ.
+        \item Calculated ND1 as ND3.13. 100% transmission to 0.07% transmission.
+        \item -7,-5,-3,-1,+1,+3,+5,+7 at different energies with 5cm expanding lens.
+        \item energies: 220°-3% = 3uJ; 230°-3% = 5uJ; 240°-3% = 32uJ; 250°-3% = 53uJ; 260°-3% = 67uJ; 264°-3% = 68uJ; 264°-10% = 176uJ; 264°-20% = 344uJ; 264°-30% = 500uJ; 264°-50% = 764uJ; 264°-75% = 1mJ; 264°-100% = 1.28mJ
+      \end{itemize}
+      \item 18/12/2026 - Spectrum scan.
+      \begin{itemize}
+        \item +1 THG order spectrum for 264°, 5,10,20,30,75,100% - 2000 frames each.
+        \item fundamental spectrum just after PBS, before PBS for same energies - 50 frames each.
+        \item +1 THG order spectrum at different defocus positions in -Z(1,1.5,2,2.5,3mm) for 264°, 100%.
+        \item Spectrogram parameters: delay: 60ms; integration time: 10ms; stage feed rate = 2mm/s; sweep range = 1mm(-0.5to0.5).
+      \end{itemize}
+      \item 19/12/2026 - Spectrum scan again.
+      \begin{itemize}
+        \item +1 THG order spectrum without HWP and PBS for 3,5,10,20,30,50,75,100%.
+        \item energies: 3=48uj, 5=77uJ, 10=164uJ, 20=346uJ, 30=514uJ, 50=800uJ, 75=1.1mJ, 100=1.4mJ.
+        \item Fundamental spectrum at same energies.
+        \item +1 THG order spectrum at different defocus positions in +Z(1,2,4mm) for 50%.
+        \item same spectrogram parameters as 18/12/2026.
+      \end{itemize}
+      \item 21/12/2026 - Pump-probe Analysis.
+      \begin{itemize}
+        \item Shadowgraphy, path length calculation and probe line setup.
+        \item probe is 515nm SHG using BBO.
+        \item using white paper as diffuser for smooth background.
+        \item captured frames to observe sheet, grating and plasma formation.
+      \end{itemize}
+      \item 22/12/2026 - Pump-probe Analysis.
+      \begin{itemize}
+        \item Calculated and understood delay b/w pump and probe.
+        \item Setup trigger line with calculated delay difference with signal generator.
+      \end{itemize}
+      \item 23/12/2026 - Pump-probe Analysis.
+      \begin{itemize}
+        \item still using white paper as diffuser for smooth background.
+        \item removed trigger line and used delay stage to control delay b/w pump and probe.
+        \item captured frames to observe sheet, grating and plasma formation. single run from 0mm-40mm on delay stage.
+        \item total travel is 80mm(double pass), comes to around 260ps.
+      \end{itemize}
+      \item 24/12/2026 - Pump-probe Analysis.
+      \begin{itemize}
+        \item same scan as 23/12/2026.
+      \end{itemize}
+      \item 28/12/2026 - Pump-probe Analysis.
+      \begin{itemize}
+        \item multiple runs at different energies.
+        \item observing oscillations in grating evolution.
+      \end{itemize}
+      \item 30/12/2026 - Pump-probe Analysis.
+      \begin{itemize}
+        \item Used optical diffuser instead of white paper for smooth background.
+        \item 2 runs at different energies.
+        \item 2 runs for single pump beam at different energies.
+        \item same probe delay scan as before: 0-40mm, feed rate: 50mm/s; fps: 18.
+      \end{itemize}
+      \item 31/12/2026 - Pump-probe Analysis.
+      \begin{itemize}
+        \item 515nm and 1030nm shadowgraphy at different energies.
+        \item energies: 100%, 230, 235, 242, 250, 255.
+      \end{itemize}
+      \item 01/01/2027 - Pump-probe Analysis.
+      \begin{itemize}
+        \item 515nm probe self diffraction spot analysis at different delays.
+        \item energy: 189uJ
+        \item Discrete measurements - 2 runs at 3mm intervals, 1 run at 1mm intervals.
+      \end{itemize}
+    \end{enumerate}`,
   },
   phase3: {
     date: "Phase 3",
